@@ -2,6 +2,12 @@
 
 An isometric browser game built with Three.js and NixieFX. Guide Honey through six hunts, unlock eight skills and defeat the greenhouse guardians. The game runs entirely in the browser and saves progress locally.
 
+## How we built Honey
+
+[Read the 19 prompts on GitHub](docs/README.md) or [get the interactive guide](docs/Honey.html). The guide shows how we measured the character from drawings, refined the model, checked motion and turned a film effect into four playable skills.
+
+For the interactive version, choose **Download raw file** on GitHub and open `Honey.html` in your browser. The images, comparison sliders and frame data all work offline.
+
 ## Run locally
 
 Use Node.js 24, npm and a WebGL 2 browser with hardware acceleration enabled.
