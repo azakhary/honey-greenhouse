@@ -1,0 +1,252 @@
+{
+  "id": "honey-hand",
+  "name": "Honey • honey-hand",
+  "blend": "normal",
+  "nodes": [],
+  "edges": [],
+  "outputs": {},
+  "params": [
+    {
+      "name": "deep",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.09,
+        0.019,
+        0.0009,
+        1
+      ]
+    },
+    {
+      "name": "mid",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.27,
+        0.08,
+        0.0028,
+        1
+      ]
+    },
+    {
+      "name": "thin",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.62,
+        0.275,
+        0.019,
+        1
+      ]
+    },
+    {
+      "name": "heat",
+      "type": "float",
+      "group": "Look",
+      "default": 0,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "cool",
+      "type": "float",
+      "group": "Look",
+      "default": 0.16,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "glow",
+      "type": "float",
+      "group": "Look",
+      "default": 0.16,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "rough",
+      "type": "float",
+      "group": "Look",
+      "default": 0.09,
+      "min": 0.02,
+      "max": 1
+    },
+    {
+      "name": "sheen",
+      "type": "float",
+      "group": "Look",
+      "default": 0.8,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "dense",
+      "type": "float",
+      "group": "Look",
+      "default": 1,
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "clear",
+      "type": "float",
+      "group": "Look",
+      "default": 0.75,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "waves",
+      "type": "float",
+      "group": "Look",
+      "default": 0.1,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "bubbles",
+      "type": "float",
+      "group": "Look",
+      "default": 0,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "wake",
+      "type": "float",
+      "group": "Look",
+      "default": 0,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "backlit",
+      "type": "float",
+      "group": "Look",
+      "default": 0.25,
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "gloom",
+      "type": "float",
+      "group": "Look",
+      "default": 0,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "vat",
+      "type": "texture",
+      "group": "Bake",
+      "default": "honey/honey-hand.png",
+      "filter": "nearest",
+      "mipmaps": false,
+      "flipY": false,
+      "textureWrap": "clamp"
+    },
+    {
+      "name": "vatWidth",
+      "type": "float",
+      "group": "Bake",
+      "default": 2536
+    },
+    {
+      "name": "vatVerts",
+      "type": "float",
+      "group": "Bake",
+      "default": 7530
+    },
+    {
+      "name": "vatStride",
+      "type": "float",
+      "group": "Bake",
+      "default": 67590
+    },
+    {
+      "name": "vatFrames",
+      "type": "float",
+      "group": "Bake",
+      "default": 95
+    },
+    {
+      "name": "vatSpan",
+      "type": "float",
+      "group": "Bake",
+      "default": 95
+    },
+    {
+      "name": "vatLow",
+      "type": "vec3",
+      "group": "Bake",
+      "default": [
+        -4.568297386169434,
+        -0.07000000029802322,
+        -1.7131587266921997
+      ]
+    },
+    {
+      "name": "vatSize",
+      "type": "vec3",
+      "group": "Bake",
+      "default": [
+        15.773661613464355,
+        5.27144193649292,
+        3.2305915355682373
+      ]
+    },
+    {
+      "name": "behind",
+      "type": "texture",
+      "group": "Look",
+      "default": "honey/behind.png"
+    },
+    {
+      "name": "inkMix",
+      "type": "float",
+      "group": "Look",
+      "default": 0.56,
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "code": {
+    "version": 1,
+    "base": "standard",
+    "standard": {
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.17,
+      "metalness": 0
+    },
+    "common": "#include \"honey/mirror.glsl\"\nvarying float vThick, vOpen;\nvarying vec3 vSpot;\n/** Slow swells on the skin: honey is too thick for small waves, so they are broad and die out quickly towards the fine end. */\nvec3 ripple(vec3 p) {\n  vec3 w = p + 0.16 * sin(p.yzx * 3.7 + 1.3) + 0.06 * sin(p.zxy * 7.9);\n  return cos(w * 8.0 + w.yzx * 5.0) * 0.62 + cos(w.zxy * 16.0 + w * 9.0 + 2.0) * 0.30 + cos(w.yzx * 31.0 + w * 12.0) * 0.08;\n}\n/** Air caught under the skin: small round bubbles, x how bright their lit rim is, y how dark the other side. */\nvec2 trapped(vec2 p, vec2 lean) {\n  vec2 sum = vec2(0.0);\n  for (int k = 0; k < 2; k++) {\n    float scale = k == 0 ? 4.6 : 7.5; vec2 q = (p - lean * (k == 0 ? 0.035 : 0.015)) * scale + float(k) * 7.3, c = floor(q), h = fract(sin(vec2(dot(c, vec2(127.1, 311.7)), dot(c, vec2(269.5, 183.3)))) * 43758.5453);\n    float on = step(fract(h.x * 17.7 + h.y * 3.1), 0.26), size = 0.07 + 0.17 * h.x * h.x; vec2 d = (q - c - 0.28 - 0.44 * h) / size; float r = length(d), up = dot(d, vec2(-0.5, -0.86));\n    float rim = smoothstep(0.55, 0.92, r) * smoothstep(1.12, 0.98, r);\n    sum += on * vec2(rim * smoothstep(-0.2, 0.9, -up) + 1.6 * smoothstep(0.32, 0.10, length(d - vec2(-0.32, -0.42))), rim * smoothstep(-0.1, 0.9, up));\n  }\n  return sum;\n}\n",
+    "vertex": "attribute float corner;\n#include \"honey/vat.glsl\"\n",
+    "fragment": "\nconst vec3 amber=vec3(.37,.109,.015);\nconst vec3 syrup=vec3(.64,.218,.020);\nconst vec3 gold=vec3(.94,.408,.041);\nconst vec3 lemon=vec3(1.12,.61,.137);\nconst vec3 cream=vec3(1.29,.925,.445);\nfloat band(float t,float x){\n  float w=.072+min(.10,fwidth(x)*.6);\n  return smoothstep(t-w,t+w,x);\n}\n\n\nconst vec3 ink_amber=vec3(.184,.042,.002);\nconst vec3 ink_syrup=vec3(.474,.115,.002);\nconst vec3 ink_gold=vec3(.936,.351,.006);\nconst vec3 ink_lemon=vec3(1.26,.609,.024);\nconst vec3 ink_cream=vec3(2.4,1.88,.94);\n// Long studio lamps reflected in the liquid. The highlights are deliberately\n// wider than a pixel-sized fold. Reduce their energy if the footprint spans\n// conflicting surface orientations, instead of flashing on isolated triangles.\nvec3 inkCoat(vec3 N, vec3 p, float altitude,float solid,float open,float gloss,float softness){\n    vec3 n=N*inversesqrt(max(.001,dot(N,N)));\n    n*=n.z<0.?-1.:1.;\n    float footprint=min(1.,length(fwidth(n)));\n    float quiet=1.-smoothstep(.13,.57,footprint);\n    float light=dot(n,normalize(vec3(-.46,.77,.56)));\n    float grain=sin(p.x*1.88+p.z*.91+.74*sin(1.62*p.z))*.56+cos(p.z*1.91-.94*p.y)*.44;\n    float roll=.025+.205*altitude+.061*grain+.625*(light*.5+.5)+.032*open-.08*solid;\n    vec3 color=mix(ink_amber,ink_syrup,smoothstep(.21,.45,roll));\n    color=mix(color,ink_gold,smoothstep(.45,.61,roll));\n    color=mix(color,ink_lemon,smoothstep(.73,.94,roll));\n    // Amber light pools along the far edge. No silhouette stroke or dark rim.\n    color=mix(color,ink_gold,.31*(1.-smoothstep(.04,.37,n.z)));\n    float low=1.-smoothstep(.015,.17,p.y);\n    color=mix(color,mix(ink_syrup,ink_gold,.40+.25*grain+.14*light),.74*low);\n    vec2 box=n.xy-vec2(-.285,.448);\n    box=vec2(.932*box.x+.36*box.y,-.36*box.x+.932*box.y);\n    float lens=length(box*vec2(2.52,5.9));\n    float blur=.18+.58*softness+.48*footprint;\n    float broad=1.-smoothstep(.15,1.6,lens);\n    float hot=(1.-smoothstep(.49-blur,.59+blur,lens))*smoothstep(.47,.75,n.z);\n    float rim=1.-smoothstep(.02,.21+blur*.4,abs(n.x-.70-.18*n.y));\n    rim*=smoothstep(-.64,.04,n.y)*(1.-smoothstep(.31,.74,n.y));\n    float key=gloss*(.48+.52*quiet)*(1.-.75*low);\n    color+=key*(vec3(.42,.27,.027)*broad+vec3(.38,.21,.018)*rim);\n    float arc=(1.-smoothstep(.023,.097+.12*footprint,abs(length(n.xy-vec2(-.25,.39))-.39)))\n        *smoothstep(.15,.37,n.y-.71*n.x-.64);\n    color=mix(color,vec3(2.55,1.96,1.01),min(.97,(hot+.76*arc)*key*quiet));\n    return color;\n}\n",
+    "vertexChunks": {
+      "beginnormal_vertex": "vec4 vatS = vatShape(vatVertex());\nfloat vatB = floor(vatS.w * 255.0 + 0.5);\nvThick = floor(vatB / 16.0) / 15.0;\nvOpen = 1.0 - mod(vatB, 16.0) / 15.0;\nvec3 objectNormal = vatS.xyz;\n#ifdef USE_TANGENT\nvec3 objectTangent = vec3(tangent.xyz);\n#endif",
+      "begin_vertex": "vec3 transformed = vatPosition(vatVertex());\nvSpot = transformed;"
+    },
+    "fragmentChunks": {
+      "color_fragment": "#include <color_fragment>\nvec3 swell = ripple(vSpot * 0.62 + 3.0); float open = smoothstep(0.0, 0.85, vOpen);\nfloat still = wake > 0.0 ? smoothstep(wake - 0.05, wake + 0.12, nfxParticleLife) : 1.0; // stirred honey has air in it: pale and cloudy, it clears as it settles\n// Gloom: thick honey near the floor lets no light through.\nfloat lit = mix(1.0, 0.50 + 0.50 * smoothstep(0.1, 2.3, vSpot.y + 0.35 * swell.z - 0.25 * vSpot.z), gloom);",
+      "emissivemap_fragment": "\n      #include <emissivemap_fragment>\n      float solid=smoothstep(.04,1.,vThick*dense+.18*(1.-open));\n      float ember=heat*(1.-smoothstep(-.08,.15,nfxParticleLife-cool));",
+      "roughnessmap_fragment": "float roughnessFactor = rough;",
+      "aomap_fragment": "#include <aomap_fragment>",
+      "normal_fragment_maps": "#include <normal_fragment_maps>",
+      "opaque_fragment": "\n    vec3 p=vSpot;\n    float altitude=clamp(p.y*0.210,0.,1.);\n    vec2 radial=p.xz*inversesqrt(dot(p.xz,p.xz)+.35);\n    float sun=dot(radial,vec2(-.86,.51));\n    float fold=sin(p.x*2.4+p.z*.82+.7*sin(p.z*1.5))*.57+cos(p.z*2.1-p.y)*.43;\n    float field=.09+.73*altitude+.12*sun+.088*fold;\n    float diffuse=dot(normalize(normal),normalize(vec3(-.42,.75,.53)))*.5+.5;\n    float tone=mix(field,-.12+1.02*diffuse,.83);\n    float clearHoney=.52-.52*solid;\n    tone+=.13*(open-.65)+.065*clearHoney;\n    vec3 tint=mix(amber,syrup,smoothstep(-.10,.32,tone));\n    tint=mix(tint,gold,smoothstep(.28,.51,tone));\n    tint=mix(tint,lemon,smoothstep(.62,.90,tone));\n    float crest=smoothstep(.78,1.04,tone+.045*fold);\n    tint=mix(tint,cream,crest*.60);\n    tint*=mix(.83,1.,smoothstep(.1,.88,open));\n    vec3 floorHoney=mix(syrup,gold,.56+.31*fold);\n    tint=mix(floorHoney,tint,smoothstep(.012,.19,p.y));\n    tint=mix(tint,mix(gold,lemon,.53+.26*sun),ember*.58);\n    \n    vec3 lacquer=inkCoat(normal,p,altitude,solid,open,sheen*.94,rough+.16);\n    tint=mix(tint, mix(lacquer,ink_lemon,ember*.22), inkMix);\n    float honeyRelease=1.-smoothstep(0.886+.026*fold,.992,nfxParticleLife);\n    if(honeyRelease<.003)discard;\n    gl_FragColor=vec4(tint,honeyRelease);\n  "
+    },
+    "attributes": [
+      "corner"
+    ],
+    "state": {
+      "blending": "normal",
+      "transparent": true,
+      "depthTest": true,
+      "depthWrite": true,
+      "side": "double"
+    }
+  }
+}

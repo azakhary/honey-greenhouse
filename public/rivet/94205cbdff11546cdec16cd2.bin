@@ -1,0 +1,35 @@
+// The carrier freezes when the swing starts. The blade keeps following the fighter.
+export function sample(ctx, out) {
+  const { inputs, params, pose, props } = ctx;
+  const { x, y, z, yaw } = inputs.placement?.at ?? inputs.at ?? { x: 0, y: 0, z: 0, yaw: 0 };
+  const degrees = 180 / Math.PI;
+  out.local("placement", {
+    "position.x": x, "position.y": y, "position.z": z,
+    "rotation.y": (yaw ?? 0) * degrees,
+  });
+  // The authored pitch and the slope compose below yaw, in YXZ order.
+  const tilt = v => Math.max(-props.maxSlope, Math.min(props.maxSlope, v)) * degrees;
+  out.local("air", {
+    "rotation.x": tilt(inputs.slope?.forward ?? 0),
+    "rotation.z": tilt(inputs.slope?.right ?? 0),
+  });
+
+  const fade = inputs.fade ?? 1;
+  const blade = inputs.blade;
+  const target = inputs.contact ?? inputs.target;
+  out.param("fade", fade);
+  out.param("dark", inputs.darkness ?? 0);
+  out.param("armed", blade ? 1 : 0);
+  if (blade) {
+    out.param("grip", [blade.grip.x, blade.grip.y, blade.grip.z]);
+    out.param("tip", [blade.tip.x, blade.tip.y, blade.tip.z]);
+  }
+  out.param("struck", target ? 1 : 0);
+  if (target) out.param("hit", [target.x, target.y + target.height * .6, target.z]);
+
+  if (inputs.mine !== false) out.request("dim", [fade * params.screenDim[0]]);
+  if (pose.ground.visible && ctx.time < props.wakeEnd && fade > .5)
+    out.request("flatten", [x, z, params.wakeRadius[0]]);
+  out.request("shine", [x, y + pose.lean["position.y"] - .3, z, props.radius,
+    props.red, props.green, props.blue, fade * params.lightPower[0]]);
+}

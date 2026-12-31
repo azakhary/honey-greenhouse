@@ -1,0 +1,138 @@
+{
+  "id": "slam-stain",
+  "name": "Honey • fingers around the slam",
+  "blend": "normal",
+  "nodes": [],
+  "edges": [],
+  "outputs": {},
+  "params": [
+    {
+      "name": "deep",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.09,
+        0.019,
+        0.0009,
+        1
+      ]
+    },
+    {
+      "name": "mid",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.27,
+        0.08,
+        0.0028,
+        1
+      ]
+    },
+    {
+      "name": "thin",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.62,
+        0.275,
+        0.019,
+        1
+      ]
+    },
+    {
+      "name": "sheen",
+      "type": "float",
+      "group": "Look",
+      "default": 0.8,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "behind",
+      "type": "texture",
+      "group": "Look",
+      "default": "honey/behind.png"
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "group": "Look",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "scope": "effect"
+    },
+    {
+      "name": "seconds",
+      "type": "float",
+      "group": "Time",
+      "default": 9,
+      "min": 1,
+      "max": 60
+    },
+    {
+      "name": "spread",
+      "type": "float",
+      "group": "Time",
+      "default": 0.12,
+      "min": 0.01,
+      "max": 1
+    },
+    {
+      "name": "fade",
+      "type": "float",
+      "group": "Time",
+      "default": 0.6,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "name": "stain",
+      "type": "texture",
+      "group": "Look",
+      "default": "honey/slam.png",
+      "textureWrap": "clamp",
+      "filter": "linear",
+      "mipmaps": true
+    }
+  ],
+  "code": {
+    "version": 1,
+    "base": "standard",
+    "standard": {
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.2,
+      "metalness": 0
+    },
+    "common": "#include \"honey/mirror.glsl\"\nvarying vec2 vPool;\n\nvarying float vFloorX;\n",
+    "vertex": "",
+    "fragment": "\nconst vec3 amber=vec3(.37,.109,.015);\nconst vec3 syrup=vec3(.64,.218,.020);\nconst vec3 gold=vec3(.94,.408,.041);\nconst vec3 lemon=vec3(1.12,.61,.137);\nconst vec3 cream=vec3(1.29,.925,.445);\nfloat band(float t,float x){\n  float w=.072+min(.10,fwidth(x)*.6);\n  return smoothstep(t-w,t+w,x);\n}\n\n/** x how deep, yz the slope on screen, w how much of the floor it covers. */\nvec4 pooled() {\n  vec4 t = texture2D(stain, vPool); float now = nfxParticleLife * seconds;\n  float come = clamp((now / spread - t.g) * 2.2 + 0.25, 0.0, 1.0), deep = t.r * mix(0.78, 1.0, smoothstep(0.0, 1.0, come));\n  float edge = max(fwidth(deep), 0.045), cover = smoothstep(0.5 - edge, 0.5 + edge, deep) * smoothstep(0.0, 0.5, come);\n  vec2 slope = vec2(dFdx(deep), dFdy(deep)) * 2.6; slope /= 1.0 + 1.8 * length(slope); // thin strands must not turn black\n  // The first sheet is under the wrist. The other is centred on the landing.\n  float along=clamp(.5+vFloorX*.105+.055*sin(vPool.y*17.)+.042*t.g,0.,1.);\n  float start=seconds-fade+fade*.49*along;\n  float honeyRelease=1.-smoothstep(start,start+max(.001,fade*.50),now);\n  return vec4(deep,slope,cover*honeyRelease);\n}\n",
+    "vertexChunks": {
+      "begin_vertex": "#include <begin_vertex>\nvPool = uv;\nvFloorX=position.x;"
+    },
+    "fragmentChunks": {
+      "color_fragment": "#include <color_fragment>\nvec4 pool = pooled(); float solid = smoothstep(0.12, 1.30, pool.x);\ndiffuseColor.rgb = honeyTone(thin.rgb, mid.rgb, deep.rgb, solid);\ndiffuseColor.a = amount * pool.w * mix(0.70, 1.0, smoothstep(0.5, 0.66, pool.x));",
+      "roughnessmap_fragment": "float roughnessFactor = mix(0.5, 0.24, smoothstep(0.5, 0.75, pool.x));",
+      "emissivemap_fragment": "#include <emissivemap_fragment>",
+      "aomap_fragment": "#include <aomap_fragment>",
+      "normal_fragment_maps": "#include <normal_fragment_maps>",
+      "opaque_fragment": "\n  float fill=smoothstep(.47,.87,pool.x);\n  vec3 pigment=mix(syrup,gold,.32+.52*fill);\n  pigment=mix(pigment,lemon,.22*smoothstep(.6,1.,pool.x));\n  gl_FragColor=vec4(pigment,diffuseColor.a*.94);\n"
+    },
+    "state": {
+      "blending": "normal",
+      "transparent": true,
+      "depthTest": true,
+      "depthWrite": false,
+      "side": "double",
+      "polygonOffset": [
+        -2,
+        -2
+      ]
+    }
+  }
+}

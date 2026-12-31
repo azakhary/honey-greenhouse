@@ -1,0 +1,123 @@
+// Knock. The animator owns the drop, hop, rolling axis, lean, waves and water.
+// This component responds to the caster, target, terrain, camera and environment.
+// Distances under "landing" are in rim radii. All other placements are world space.
+const degrees = 180 / Math.PI
+const clamp = (n, min, max) => Math.min(max, Math.max(min, n))
+const position = (x, y, z) => ({ 'position.x': x, 'position.y': y, 'position.z': z })
+const scale = (x, y, z) => ({ 'scale.x': x, 'scale.y': y, 'scale.z': z })
+function smooth(a, b, x) {
+  const t = clamp((x - a) / (b - a), 0, 1)
+  return t * t * (3 - 2 * t)
+}
+
+// Unit quaternion to the animator's intrinsic XYZ degrees. Handle the side view
+// explicitly so the flash also faces the camera when its yaw reaches 90 degrees.
+function rotation(x, y, z, w) {
+  const s = clamp(2 * (x * z + y * w), -1, 1)
+  const locked = Math.abs(s) > 1 - 1e-12
+  return {
+    'rotation.x': degrees * (locked ? Math.atan2(2 * (y*z + x*w), 1 - 2*(x*x + z*z))
+      : Math.atan2(2 * (x*w - y*z), 1 - 2*(x*x + y*y))),
+    'rotation.y': degrees * Math.asin(s),
+    'rotation.z': locked ? 0 : degrees * Math.atan2(2 * (z*w - x*y), 1 - 2*(y*y + z*z)),
+  }
+}
+
+function tilt(ax, az, angle) {
+  const s = Math.sin(angle / 2)
+  return rotation(ax * s, 0, az * s, Math.cos(angle / 2))
+}
+
+export function sample(ctx, out) {
+  const { inputs, props, pose, seed } = ctx
+  const age = ctx.time - props.impact
+  const {
+    from = { x: 0, y: 0, z: 1.65, yaw: 0 },
+    at = from, target = { x: 0, y: 0, z: .23, height: 1, radius: .4 },
+    placement = { at, target }, fade = 1, mine = true, darkness = 0,
+    camera = { x: 0, y: 0, z: 5, qx: 0, qy: 0, qz: 0, qw: 1 },
+    terrain, fitGround = true,
+  } = inputs
+  const forwardX = -Math.sin(from.yaw), forwardZ = -Math.cos(from.yaw)
+  const head = placement.target ?? {
+    x: from.x + 2 * forwardX, y: from.y, z: from.z + 2 * forwardZ, height: 1, radius: .4,
+  }
+  // Cover large targets, but leave room between the rim and the caster's hands.
+  const dx = head.x - placement.at.x, dz = head.z - placement.at.z
+  const gap = Math.hypot(dx, dz)
+  const size = Math.max(head.radius + .32, head.height * .62, clamp(gap - .42, .95, 1.45))
+  const ax = gap < .1 ? forwardX : dx / gap, az = gap < .1 ? forwardZ : dz / gap
+  const back = Math.max(0, Math.min(props.clearance + size * 1.03 - gap, size * .84 - head.radius))
+  const x = head.x + ax * back, z = head.z + az * back, y = terrain?.y ?? head.y
+  const sx = clamp(terrain?.sx ?? 0, -.7, .7), sz = clamp(terrain?.sz ?? 0, -.7, .7)
+  const w = Math.hypot(sx, sz, 1) + 1, norm = Math.hypot(sx, sz, w)
+  const upright = rotation(-sz / norm, 0, sx / norm, w / norm)
+  out.request('ground', [x, z, size])
+  out.local('ground', fitGround ? position(x, y, z)
+    : { ...position(x, y, z), ...upright, ...scale(size, 1, size) })
+  out.local('landing', { ...position(x, y, z), ...scale(size, size, size) })
+  out.local('aim', { 'rotation.y': Math.atan2(-ax, -az) * degrees })
+  out.local('water', upright)
+  out.param('slope', [sx * -az + sz * ax, -sx * ax - sz * az])
+  out.param('size', size)
+  out.param('level', y)
+  out.param('caster', [at.x, at.y, at.z, 1])
+  out.param('fade', fade)
+  out.param('spin', seed * 6.28)
+  out.param('seeds', [1, 30, 10, 25, 40].map(n => seed + n * .13))
+
+  // Roll on the low edge. Cancel the axis turn before adding the pattern yaw.
+  out.local('rock', { 'pivot.z': Math.sign(pose.rock['rotation.x']) * props.pivotRadius })
+  out.local('unwind', { 'rotation.y': -pose.fall['rotation.y'] })
+  out.local('bell', { 'rotation.y': seed * 6.28 * degrees })
+  const swing = age > 0 ? Math.exp(-props.damping * age) * degrees : 0
+  out.local('clapper', {
+    'rotation.x': Math.sin(age * 9.4) * .34 * swing,
+    'rotation.z': Math.cos(age * 7.1) * .16 * swing,
+  })
+  out.local('pillar', { 'position.y': age < 0 ? pose.fall['position.y'] + .3 : age < .1 ? .3 : 1.5 })
+
+  // A fixed launch tilt per moving ring, in the direction away from the player.
+  out.local('wave-1', tilt(az, -ax, .05))
+  out.local('wave-2', tilt(az, -ax, -.09))
+  out.local('wave-3', tilt(az, -ax, .02))
+  const cx = x - camera.x, cy = y + size * .95 - camera.y, cz = z - camera.z
+  const ray = size * 1.35 / (Math.hypot(cx, cy, cz) || 1)
+  out.local('flash', {
+    ...position(x + cx * ray, y + size * .95 + cy * ray, z + cz * ray),
+    ...rotation(camera.qx, camera.qy, camera.qz, camera.qw),
+    ...scale(size * 5.4, size * 4.6, 1),
+  })
+
+  // The landed bell stays put. The two stun halos stay with the target.
+  const stunned = target ? smooth(.95, 1.25, age) * (1 - smooth(props.stun - .18, props.stun, age)) * fade : 0
+  const live = target ?? head, dazes = []
+  for (let i = 0; i < 2; i++) {
+    const beat = .5 + .5 * Math.sin(age * 9 + i * 2.4)
+    const r = Math.max(.30, live.radius * .92) * (i ? 1.22 : .92) * (.95 + .10 * beat)
+    const phase = age * 2.6 + i * 3
+    dazes[i] = stunned * (.72 + .28 * beat)
+    out.local(i ? 'daze-2' : 'daze-1', {
+      ...position(live.x, live.y + live.height * (i ? 1 : 1.1), live.z),
+      ...tilt(Math.sin(phase), Math.cos(phase), .24),
+      ...scale(i ? -r : r, r, r), visible: dazes[i] > .003 ? 1 : 0,
+    })
+  }
+  out.param('dazes', dazes)
+
+  const dim = mine ? smooth(-.24, 0, age) * (1 - smooth(.05, .42, age)) * .95 * fade : 0
+  if (mine) out.request('dim', [dim])
+  out.param('dusk', Math.max(dim, darkness))
+  const heat = .22 + .8 * Math.exp(-age * 3) + .8 * (smooth(.55, .66, age) - smooth(.66, .95, age))
+  out.param('heat', age < 0 ? .25 : heat * (1 - smooth(props.breakFrom, props.breakTo, age)))
+  out.param('kindle', age < 0 ? 0 : (1.2 * Math.exp(-age * 5) + .35) * (1 - smooth(.9, 1.5, age)))
+
+  if (age >= 0) {
+    if (age < 1.48 && fade > .5) out.request('flatten', [x, z, size * props.reach * smooth(-.04, .14, age)])
+    const blue = [.16, .42, 1]
+    out.request('shine', [x, y + size * .5, z, size * 4.2, ...blue,
+      fade * (.55 * Math.exp(-age * 9) + .22 * (1 - smooth(.5, 1.6, age)))])
+    if (age > props.breakFrom) out.request('shine', [x, y + size * props.skin * .6, z, size * 2.6, ...blue,
+      fade * .25 * (1 - smooth(props.breakTo, props.breakTo + .3, age))])
+  }
+}

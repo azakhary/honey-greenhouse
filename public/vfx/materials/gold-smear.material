@@ -1,0 +1,94 @@
+{
+  "id": "gold-smear",
+  "name": "Honey • gold smear",
+  "blend": "normal",
+  "nodes": [],
+  "edges": [],
+  "outputs": {},
+  "params": [
+    {
+      "name": "shift",
+      "type": "vec3",
+      "group": "Place",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "wide",
+      "type": "float",
+      "group": "Place",
+      "default": 1.6,
+      "min": 0.2,
+      "max": 6
+    },
+    {
+      "name": "tall",
+      "type": "float",
+      "group": "Place",
+      "default": 0.8,
+      "min": 0.2,
+      "max": 6
+    },
+    {
+      "name": "turn",
+      "type": "float",
+      "group": "Place",
+      "default": 0,
+      "min": -180,
+      "max": 180
+    },
+    {
+      "name": "hold",
+      "type": "float",
+      "group": "Look",
+      "default": 0,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "strength",
+      "type": "float",
+      "group": "Look",
+      "default": 1.2,
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "tint",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.8,
+        0.2859,
+        0.0101,
+        1
+      ]
+    },
+    {
+      "name": "noise",
+      "type": "texture",
+      "group": "Look",
+      "default": "honey/noise.png",
+      "textureWrap": "repeat",
+      "filter": "linear",
+      "mipmaps": true
+    }
+  ],
+  "code": {
+    "version": 1,
+    "base": "raw",
+    "common": "varying vec2 vAt;\n",
+    "vertex": "void main() {\n  vAt = position.xy; float c = cos(radians(turn)), s = sin(radians(turn));\n  vec4 at = modelViewMatrix * vec4(shift, 1.0); vec2 p = position.xy * vec2(wide, tall);\n  at.xy += mat2(c, s, -s, c) * p; at.z += 0.5;\n  gl_Position = projectionMatrix * at;\n}\n",
+    "fragment": "void main() {\n  // Only soft light: no edge anywhere. `hold` keeps it hanging in the air instead of dying at once.\n  float life = nfxParticleLife, r = length(vAt), n = texture2D(noise, vAt * vec2(0.07, 0.22) + shift.xy + life * 0.08, 3.0).r, streaks = texture2D(noise, vAt * vec2(0.05, 0.5) + shift.yx, 2.0).g;\n  float on = mix(smoothstep(-0.02, 0.2, life) * pow(1.0 - life, 0.8), smoothstep(0.0, 0.12, life) * smoothstep(1.0, 0.75, life), hold);\n  float s = exp(-r * r * 3.6) * smoothstep(1.0, 0.7, r) * (0.55 + 0.6 * n + 0.3 * streaks) * on * strength;\n  gl_FragColor = vec4(tint.rgb * s, (1.0 - exp(-s)) * 0.85);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n  float honeyRelease=1.-smoothstep(0.76,.989,nfxParticleLife);\n  gl_FragColor*=honeyRelease;\n}\n",
+    "state": {
+      "blending": "premultiplied",
+      "transparent": true,
+      "depthTest": false,
+      "depthWrite": false,
+      "side": "double"
+    }
+  }
+}

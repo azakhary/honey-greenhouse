@@ -1,0 +1,3935 @@
+{
+  "kind": "vfx-manifest",
+  "version": 1,
+  "generatedAt": "2026-12-31T08:14:06.987Z",
+  "sourceHash": "fnv1a32:f9ed942b",
+  "effects": [
+    {
+      "id": "honey-arc",
+      "name": "Honey • Sweep",
+      "path": "effects/honey-arc.json",
+      "sourceEffectFile": "honey-arc.json",
+      "sourceEffectId": "honey-arc",
+      "sourceHash": "fnv1a32:8e6a3da6",
+      "support": {
+        "status": "partial",
+        "overall": "partial",
+        "targetProfile": "three-world-3d",
+        "preferredBackend": "three3d",
+        "portableSubset": false,
+        "backends": {
+          "pixi2d": {
+            "backend": "pixi2d",
+            "status": "blocked",
+            "warnings": [
+              {
+                "code": "object",
+                "path": "emitters.0.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "arc",
+                "emitterIndex": 0
+              }
+            ],
+            "blockers": [
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.0.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "arc",
+                "emitterIndex": 0
+              }
+            ],
+            "notes": [
+              {
+                "code": "unsupported-module",
+                "path": "emitters.0.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.0.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.0.render.material",
+                "message": "Material \"Honey • slash arc\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              }
+            ]
+          },
+          "three3d": {
+            "backend": "three3d",
+            "status": "partial",
+            "warnings": [
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.0.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "arc",
+                "emitterIndex": 0
+              }
+            ],
+            "blockers": []
+          }
+        },
+        "unsupportedModules": [],
+        "partialModules": [],
+        "warnings": [],
+        "notes": [
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • slash arc\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+        ]
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "infos": [
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.0.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.0.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.0.render.material",
+            "message": "Material \"Honey • slash arc\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          }
+        ],
+        "blockers": []
+      }
+    },
+    {
+      "id": "honey-charge",
+      "name": "Honey • Burst",
+      "path": "effects/honey-charge.json",
+      "sourceEffectFile": "honey-charge.json",
+      "sourceEffectId": "honey-charge",
+      "sourceHash": "fnv1a32:78cbcbc3",
+      "support": {
+        "status": "partial",
+        "overall": "partial",
+        "targetProfile": "three-world-3d",
+        "preferredBackend": "three3d",
+        "portableSubset": false,
+        "backends": {
+          "pixi2d": {
+            "backend": "pixi2d",
+            "status": "blocked",
+            "warnings": [
+              {
+                "code": "object",
+                "path": "emitters.0.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "wash",
+                "emitterIndex": 0
+              },
+              {
+                "code": "object",
+                "path": "emitters.1.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "ground",
+                "emitterIndex": 1
+              },
+              {
+                "code": "object",
+                "path": "emitters.2.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "crown",
+                "emitterIndex": 2
+              },
+              {
+                "code": "render.receiveShadow",
+                "path": "emitters.2.render.receiveShadow",
+                "message": "Shadows require the Three backend.",
+                "emitterId": "crown",
+                "emitterIndex": 2
+              },
+              {
+                "code": "object",
+                "path": "emitters.3.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "specks",
+                "emitterIndex": 3
+              },
+              {
+                "code": "object",
+                "path": "emitters.4.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "spray",
+                "emitterIndex": 4
+              },
+              {
+                "code": "object",
+                "path": "emitters.5.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "pollen",
+                "emitterIndex": 5
+              },
+              {
+                "code": "object",
+                "path": "emitters.6.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "ring",
+                "emitterIndex": 6
+              },
+              {
+                "code": "object",
+                "path": "emitters.7.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "haze",
+                "emitterIndex": 7
+              },
+              {
+                "code": "lightEmission",
+                "path": "emitters.8.lightEmission",
+                "message": "Real scene illumination is Three-only. Pixi ignores Light Emission; legacy Lights tint is preserved.",
+                "emitterId": "blast",
+                "emitterIndex": 8
+              },
+              {
+                "code": "object",
+                "path": "emitters.8.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "blast",
+                "emitterIndex": 8
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.8.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "blast",
+                "emitterIndex": 8
+              },
+              {
+                "code": "lightEmission",
+                "path": "emitters.9.lightEmission",
+                "message": "Real scene illumination is Three-only. Pixi ignores Light Emission; legacy Lights tint is preserved.",
+                "emitterId": "after",
+                "emitterIndex": 9
+              },
+              {
+                "code": "object",
+                "path": "emitters.9.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "after",
+                "emitterIndex": 9
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.9.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "after",
+                "emitterIndex": 9
+              }
+            ],
+            "blockers": [
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.0.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "wash",
+                "emitterIndex": 0
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.1.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "ground",
+                "emitterIndex": 1
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.2.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "crown",
+                "emitterIndex": 2
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.3.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "specks",
+                "emitterIndex": 3
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.4.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "spray",
+                "emitterIndex": 4
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.5.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "pollen",
+                "emitterIndex": 5
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.6.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "ring",
+                "emitterIndex": 6
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.7.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "haze",
+                "emitterIndex": 7
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.8.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "blast",
+                "emitterIndex": 8
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.9.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "after",
+                "emitterIndex": 9
+              }
+            ],
+            "notes": [
+              {
+                "code": "unsupported-module",
+                "path": "emitters.0.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.0.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.0.render.material",
+                "message": "Material \"Honey • burst light on the floor\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.1.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.1.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.1.render.material",
+                "message": "Material \"Honey • burst on the floor\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.2.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.2.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.2.render.material",
+                "message": "Material \"Honey • honey-crown\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.3.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.3.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.3.render.material",
+                "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.4.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.4.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.4.render.material",
+                "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.5.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.5.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.5.render.material",
+                "message": "Material \"Honey • burst haze\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.6.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.6.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.6.render.material",
+                "message": "Material \"Honey • burst ring\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.7.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.7.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.7.render.material",
+                "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.8.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.8.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.8.render.material",
+                "message": "Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.9.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.9.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.9.render.material",
+                "message": "Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              }
+            ]
+          },
+          "three3d": {
+            "backend": "three3d",
+            "status": "partial",
+            "warnings": [
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.0.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "wash",
+                "emitterIndex": 0
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.1.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "ground",
+                "emitterIndex": 1
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.2.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "crown",
+                "emitterIndex": 2
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.3.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "specks",
+                "emitterIndex": 3
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.4.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "spray",
+                "emitterIndex": 4
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.5.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "pollen",
+                "emitterIndex": 5
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.6.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "ring",
+                "emitterIndex": 6
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.7.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "haze",
+                "emitterIndex": 7
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.8.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "blast",
+                "emitterIndex": 8
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.9.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "after",
+                "emitterIndex": 9
+              }
+            ],
+            "blockers": []
+          }
+        },
+        "unsupportedModules": [],
+        "partialModules": [],
+        "warnings": [],
+        "notes": [
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • burst light on the floor\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • burst on the floor\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • honey-crown\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • burst haze\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • burst ring\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+        ]
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "infos": [
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.0.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.0.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.0.render.material",
+            "message": "Material \"Honey • burst light on the floor\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.1.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.1.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.1.render.material",
+            "message": "Material \"Honey • burst on the floor\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.2.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.2.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.2.render.material",
+            "message": "Material \"Honey • honey-crown\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.3.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.3.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.3.render.material",
+            "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.4.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.4.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.4.render.material",
+            "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.5.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.5.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.5.render.material",
+            "message": "Material \"Honey • burst haze\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.6.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.6.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.6.render.material",
+            "message": "Material \"Honey • burst ring\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.7.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.7.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.7.render.material",
+            "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.8.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.8.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.8.render.material",
+            "message": "Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.9.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.9.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.9.render.material",
+            "message": "Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          }
+        ],
+        "blockers": []
+      }
+    },
+    {
+      "id": "honey-claw",
+      "name": "Honey • Claw",
+      "path": "effects/honey-claw.json",
+      "sourceEffectFile": "honey-claw.json",
+      "sourceEffectId": "honey-claw",
+      "sourceHash": "fnv1a32:c68f6d6e",
+      "support": {
+        "status": "partial",
+        "overall": "partial",
+        "targetProfile": "three-world-3d",
+        "preferredBackend": "three3d",
+        "portableSubset": false,
+        "backends": {
+          "pixi2d": {
+            "backend": "pixi2d",
+            "status": "blocked",
+            "warnings": [
+              {
+                "code": "object",
+                "path": "emitters.0.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "hand",
+                "emitterIndex": 0
+              },
+              {
+                "code": "render.receiveShadow",
+                "path": "emitters.0.render.receiveShadow",
+                "message": "Shadows require the Three backend.",
+                "emitterId": "hand",
+                "emitterIndex": 0
+              },
+              {
+                "code": "object",
+                "path": "emitters.1.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "skirt",
+                "emitterIndex": 1
+              },
+              {
+                "code": "render.receiveShadow",
+                "path": "emitters.1.render.receiveShadow",
+                "message": "Shadows require the Three backend.",
+                "emitterId": "skirt",
+                "emitterIndex": 1
+              },
+              {
+                "code": "object",
+                "path": "emitters.2.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "trail",
+                "emitterIndex": 2
+              },
+              {
+                "code": "render.receiveShadow",
+                "path": "emitters.2.render.receiveShadow",
+                "message": "Shadows require the Three backend.",
+                "emitterId": "trail",
+                "emitterIndex": 2
+              },
+              {
+                "code": "object",
+                "path": "emitters.3.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "drips",
+                "emitterIndex": 3
+              },
+              {
+                "code": "object",
+                "path": "emitters.4.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "mist",
+                "emitterIndex": 4
+              },
+              {
+                "code": "object",
+                "path": "emitters.5.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "veil",
+                "emitterIndex": 5
+              },
+              {
+                "code": "object",
+                "path": "emitters.6.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "kick",
+                "emitterIndex": 6
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.6.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "kick",
+                "emitterIndex": 6
+              },
+              {
+                "code": "object",
+                "path": "emitters.7.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "bits",
+                "emitterIndex": 7
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.7.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "bits",
+                "emitterIndex": 7
+              },
+              {
+                "code": "object",
+                "path": "emitters.8.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "splats",
+                "emitterIndex": 8
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.8.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "splats",
+                "emitterIndex": 8
+              },
+              {
+                "code": "render.receiveShadow",
+                "path": "emitters.8.render.receiveShadow",
+                "message": "Shadows require the Three backend.",
+                "emitterId": "splats",
+                "emitterIndex": 8
+              },
+              {
+                "code": "object",
+                "path": "emitters.9.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "glow",
+                "emitterIndex": 9
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.9.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "glow",
+                "emitterIndex": 9
+              },
+              {
+                "code": "object",
+                "path": "emitters.10.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "impact",
+                "emitterIndex": 10
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.10.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "impact",
+                "emitterIndex": 10
+              },
+              {
+                "code": "object",
+                "path": "emitters.11.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "star",
+                "emitterIndex": 11
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.11.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "star",
+                "emitterIndex": 11
+              },
+              {
+                "code": "object",
+                "path": "emitters.12.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "strands",
+                "emitterIndex": 12
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.12.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "strands",
+                "emitterIndex": 12
+              },
+              {
+                "code": "render.receiveShadow",
+                "path": "emitters.12.render.receiveShadow",
+                "message": "Shadows require the Three backend.",
+                "emitterId": "strands",
+                "emitterIndex": 12
+              },
+              {
+                "code": "object",
+                "path": "emitters.13.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "spray",
+                "emitterIndex": 13
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.13.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "spray",
+                "emitterIndex": 13
+              },
+              {
+                "code": "object",
+                "path": "emitters.14.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "fingers",
+                "emitterIndex": 14
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.14.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "fingers",
+                "emitterIndex": 14
+              },
+              {
+                "code": "render.receiveShadow",
+                "path": "emitters.14.render.receiveShadow",
+                "message": "Shadows require the Three backend.",
+                "emitterId": "fingers",
+                "emitterIndex": 14
+              },
+              {
+                "code": "object",
+                "path": "emitters.15.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "puff1",
+                "emitterIndex": 15
+              },
+              {
+                "code": "object",
+                "path": "emitters.16.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "puff2",
+                "emitterIndex": 16
+              },
+              {
+                "code": "object",
+                "path": "emitters.17.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "puff3",
+                "emitterIndex": 17
+              },
+              {
+                "code": "object",
+                "path": "emitters.18.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "puff4",
+                "emitterIndex": 18
+              },
+              {
+                "code": "lightEmission",
+                "path": "emitters.19.lightEmission",
+                "message": "Real scene illumination is Three-only. Pixi ignores Light Emission; legacy Lights tint is preserved.",
+                "emitterId": "blow",
+                "emitterIndex": 19
+              },
+              {
+                "code": "object",
+                "path": "emitters.19.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "blow",
+                "emitterIndex": 19
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.19.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "blow",
+                "emitterIndex": 19
+              }
+            ],
+            "blockers": [
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.0.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "hand",
+                "emitterIndex": 0
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.1.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "skirt",
+                "emitterIndex": 1
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.2.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "trail",
+                "emitterIndex": 2
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.3.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "drips",
+                "emitterIndex": 3
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.4.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "mist",
+                "emitterIndex": 4
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.5.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "veil",
+                "emitterIndex": 5
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.6.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "kick",
+                "emitterIndex": 6
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.7.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "bits",
+                "emitterIndex": 7
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.8.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "splats",
+                "emitterIndex": 8
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.9.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "glow",
+                "emitterIndex": 9
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.10.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "impact",
+                "emitterIndex": 10
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.11.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "star",
+                "emitterIndex": 11
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.12.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "strands",
+                "emitterIndex": 12
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.13.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "spray",
+                "emitterIndex": 13
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.14.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "fingers",
+                "emitterIndex": 14
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.15.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "puff1",
+                "emitterIndex": 15
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.16.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "puff2",
+                "emitterIndex": 16
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.17.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "puff3",
+                "emitterIndex": 17
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.18.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "puff4",
+                "emitterIndex": 18
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.19.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "blow",
+                "emitterIndex": 19
+              }
+            ],
+            "notes": [
+              {
+                "code": "unsupported-module",
+                "path": "emitters.0.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.0.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.0.render.material",
+                "message": "Material \"Honey • honey-hand\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.1.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.1.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.1.render.material",
+                "message": "Material \"Honey • honey-skirt\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.2.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.2.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.2.render.material",
+                "message": "Material \"Honey • honey-trail\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.3.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.3.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.3.render.material",
+                "message": "Material \"Honey • drops off the hand\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.4.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.4.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.4.render.material",
+                "message": "Material \"Honey • mist\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.5.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.5.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.5.render.material",
+                "message": "Material \"Honey • mist\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.6.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.6.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.6.render.material",
+                "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.7.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.7.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.7.render.material",
+                "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.8.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.8.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.8.render.material",
+                "message": "Material \"Honey • fingers around the slam\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.9.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.9.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.9.render.material",
+                "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.10.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.10.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.10.render.material",
+                "message": "Material \"Honey • slam on the floor\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.11.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.11.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.11.render.material",
+                "message": "Material \"Honey • slam star\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.12.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.12.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.12.render.material",
+                "message": "Material \"Honey • honey-strands\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.13.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.13.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.13.render.material",
+                "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.14.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.14.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.14.render.material",
+                "message": "Material \"Honey • fingers around the slam\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.15.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.15.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.15.render.material",
+                "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.16.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.16.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.16.render.material",
+                "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.17.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.17.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.17.render.material",
+                "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.18.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.18.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.18.render.material",
+                "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.19.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.19.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.19.render.material",
+                "message": "Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              }
+            ]
+          },
+          "three3d": {
+            "backend": "three3d",
+            "status": "partial",
+            "warnings": [
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.0.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "hand",
+                "emitterIndex": 0
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.1.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "skirt",
+                "emitterIndex": 1
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.2.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "trail",
+                "emitterIndex": 2
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.3.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "drips",
+                "emitterIndex": 3
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.4.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "mist",
+                "emitterIndex": 4
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.5.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "veil",
+                "emitterIndex": 5
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.6.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "kick",
+                "emitterIndex": 6
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.7.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "bits",
+                "emitterIndex": 7
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.8.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "splats",
+                "emitterIndex": 8
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.9.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "glow",
+                "emitterIndex": 9
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.10.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "impact",
+                "emitterIndex": 10
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.11.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "star",
+                "emitterIndex": 11
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.12.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "strands",
+                "emitterIndex": 12
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.13.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "spray",
+                "emitterIndex": 13
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.14.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "fingers",
+                "emitterIndex": 14
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.15.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "puff1",
+                "emitterIndex": 15
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.16.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "puff2",
+                "emitterIndex": 16
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.17.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "puff3",
+                "emitterIndex": 17
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.18.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "puff4",
+                "emitterIndex": 18
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.19.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "blow",
+                "emitterIndex": 19
+              }
+            ],
+            "blockers": []
+          }
+        },
+        "unsupportedModules": [],
+        "partialModules": [],
+        "warnings": [],
+        "notes": [
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • honey-hand\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • honey-skirt\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • honey-trail\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • drops off the hand\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • mist\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • mist\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • fingers around the slam\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • slam on the floor\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • slam star\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • honey-strands\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • fingers around the slam\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+        ]
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "infos": [
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.0.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.0.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.0.render.material",
+            "message": "Material \"Honey • honey-hand\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.1.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.1.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.1.render.material",
+            "message": "Material \"Honey • honey-skirt\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.2.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.2.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.2.render.material",
+            "message": "Material \"Honey • honey-trail\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.3.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.3.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.3.render.material",
+            "message": "Material \"Honey • drops off the hand\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.4.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.4.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.4.render.material",
+            "message": "Material \"Honey • mist\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.5.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.5.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.5.render.material",
+            "message": "Material \"Honey • mist\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.6.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.6.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.6.render.material",
+            "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.7.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.7.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.7.render.material",
+            "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.8.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.8.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.8.render.material",
+            "message": "Material \"Honey • fingers around the slam\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.9.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.9.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.9.render.material",
+            "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.10.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.10.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.10.render.material",
+            "message": "Material \"Honey • slam on the floor\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.11.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.11.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.11.render.material",
+            "message": "Material \"Honey • slam star\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.12.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.12.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.12.render.material",
+            "message": "Material \"Honey • honey-strands\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.13.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.13.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.13.render.material",
+            "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.14.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.14.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.14.render.material",
+            "message": "Material \"Honey • fingers around the slam\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.15.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.15.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.15.render.material",
+            "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.16.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.16.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.16.render.material",
+            "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.17.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.17.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.17.render.material",
+            "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.18.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.18.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.18.render.material",
+            "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.19.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.19.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.19.render.material",
+            "message": "Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          }
+        ],
+        "blockers": []
+      }
+    },
+    {
+      "id": "honey-slash",
+      "name": "Honey • Strike",
+      "path": "effects/honey-slash.json",
+      "sourceEffectFile": "honey-slash.json",
+      "sourceEffectId": "honey-slash",
+      "sourceHash": "fnv1a32:cb7a6011",
+      "support": {
+        "status": "partial",
+        "overall": "partial",
+        "targetProfile": "three-world-3d",
+        "preferredBackend": "three3d",
+        "portableSubset": false,
+        "backends": {
+          "pixi2d": {
+            "backend": "pixi2d",
+            "status": "blocked",
+            "warnings": [
+              {
+                "code": "object",
+                "path": "emitters.0.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "puff",
+                "emitterIndex": 0
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.0.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "puff",
+                "emitterIndex": 0
+              },
+              {
+                "code": "object",
+                "path": "emitters.1.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "flash",
+                "emitterIndex": 1
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.1.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "flash",
+                "emitterIndex": 1
+              },
+              {
+                "code": "object",
+                "path": "emitters.2.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "jet",
+                "emitterIndex": 2
+              },
+              {
+                "code": "render.receiveShadow",
+                "path": "emitters.2.render.receiveShadow",
+                "message": "Shadows require the Three backend.",
+                "emitterId": "jet",
+                "emitterIndex": 2
+              },
+              {
+                "code": "object",
+                "path": "emitters.3.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "sheet",
+                "emitterIndex": 3
+              },
+              {
+                "code": "render.receiveShadow",
+                "path": "emitters.3.render.receiveShadow",
+                "message": "Shadows require the Three backend.",
+                "emitterId": "sheet",
+                "emitterIndex": 3
+              },
+              {
+                "code": "object",
+                "path": "emitters.4.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "drops",
+                "emitterIndex": 4
+              },
+              {
+                "code": "object",
+                "path": "emitters.5.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "haze",
+                "emitterIndex": 5
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.5.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "haze",
+                "emitterIndex": 5
+              },
+              {
+                "code": "object",
+                "path": "emitters.6.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "spatter",
+                "emitterIndex": 6
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.6.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "spatter",
+                "emitterIndex": 6
+              },
+              {
+                "code": "object",
+                "path": "emitters.7.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "stain",
+                "emitterIndex": 7
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.7.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "stain",
+                "emitterIndex": 7
+              },
+              {
+                "code": "render.receiveShadow",
+                "path": "emitters.7.render.receiveShadow",
+                "message": "Shadows require the Three backend.",
+                "emitterId": "stain",
+                "emitterIndex": 7
+              },
+              {
+                "code": "lightEmission",
+                "path": "emitters.8.lightEmission",
+                "message": "Real scene illumination is Three-only. Pixi ignores Light Emission; legacy Lights tint is preserved.",
+                "emitterId": "light",
+                "emitterIndex": 8
+              },
+              {
+                "code": "object",
+                "path": "emitters.8.object",
+                "message": "Object emitters stand still at the pose of a host and need the Three backend; Pixi draws them as one plain particle.",
+                "emitterId": "light",
+                "emitterIndex": 8
+              },
+              {
+                "code": "render.slot",
+                "path": "emitters.8.render.slot",
+                "message": "Slots are matrices in a Three world; Pixi draws the emitter at the place of the effect.",
+                "emitterId": "light",
+                "emitterIndex": 8
+              }
+            ],
+            "blockers": [
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.0.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "puff",
+                "emitterIndex": 0
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.1.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "flash",
+                "emitterIndex": 1
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.2.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "jet",
+                "emitterIndex": 2
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.3.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "sheet",
+                "emitterIndex": 3
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.4.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "drops",
+                "emitterIndex": 4
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.5.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "haze",
+                "emitterIndex": 5
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.6.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "spatter",
+                "emitterIndex": 6
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.7.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "stain",
+                "emitterIndex": 7
+              },
+              {
+                "code": "mode.meshAsset",
+                "path": "emitters.8.mesh.asset",
+                "message": "Mesh particle assets require the Three 3D/world backend; Pixi does not render prepared 3D mesh geometry.",
+                "emitterId": "light",
+                "emitterIndex": 8
+              }
+            ],
+            "notes": [
+              {
+                "code": "unsupported-module",
+                "path": "emitters.0.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.0.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.0.render.material",
+                "message": "Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.1.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.1.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.1.render.material",
+                "message": "Material \"Honey • hit flash\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.2.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.2.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.2.render.material",
+                "message": "Material \"Honey • honey-jet\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.3.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.3.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.3.render.material",
+                "message": "Material \"Honey • honey-sheet\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.4.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.4.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.4.render.material",
+                "message": "Material \"Honey • loose drops\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.5.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.5.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.5.render.material",
+                "message": "Material \"Honey • hit haze\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.6.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.6.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.6.render.material",
+                "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.7.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.7.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.7.render.material",
+                "message": "Material \"Honey • floor stain\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.8.render.depthTest",
+                "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "unsupported-module",
+                "path": "emitters.8.render.depthInk",
+                "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering."
+              },
+              {
+                "code": "material-shader-backend",
+                "path": "emitters.8.render.material",
+                "message": "Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+              }
+            ]
+          },
+          "three3d": {
+            "backend": "three3d",
+            "status": "partial",
+            "warnings": [
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.0.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "puff",
+                "emitterIndex": 0
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.1.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "flash",
+                "emitterIndex": 1
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.2.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "jet",
+                "emitterIndex": 2
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.3.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "sheet",
+                "emitterIndex": 3
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.4.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "drops",
+                "emitterIndex": 4
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.5.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "haze",
+                "emitterIndex": 5
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.6.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "spatter",
+                "emitterIndex": 6
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.7.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "stain",
+                "emitterIndex": 7
+              },
+              {
+                "code": "material.threeAdapter",
+                "path": "emitters.8.render.material",
+                "message": "Custom Three materials require a materialGraphProvider. WebGPU and Three WebGL2 fallback also require the nixie-fx/three/webgpu node adapter; unsupported nodes produce actionable diagnostics.",
+                "emitterId": "light",
+                "emitterIndex": 8
+              }
+            ],
+            "blockers": []
+          }
+        },
+        "unsupportedModules": [],
+        "partialModules": [],
+        "warnings": [],
+        "notes": [
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • hit flash\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • honey-jet\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • honey-sheet\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • loose drops\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • hit haze\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • floor stain\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+          "[pixi2d] depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+          "[pixi2d] Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it."
+        ]
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "infos": [
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.0.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.0.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.0.render.material",
+            "message": "Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.1.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.1.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.1.render.material",
+            "message": "Material \"Honey • hit flash\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.2.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.2.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.2.render.material",
+            "message": "Material \"Honey • honey-jet\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.3.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.3.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.3.render.material",
+            "message": "Material \"Honey • honey-sheet\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.4.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.4.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.4.render.material",
+            "message": "Material \"Honey • loose drops\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.5.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.5.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.5.render.material",
+            "message": "Material \"Honey • hit haze\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.6.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.6.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.6.render.material",
+            "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.7.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.7.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.7.render.material",
+            "message": "Material \"Honey • floor stain\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.8.render.depthTest",
+            "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "unsupported-module",
+            "path": "emitters.8.render.depthInk",
+            "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+            "backend": "pixi2d"
+          },
+          {
+            "severity": "info",
+            "code": "material-shader-backend",
+            "path": "emitters.8.render.material",
+            "message": "Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+            "backend": "pixi2d"
+          }
+        ],
+        "blockers": []
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "noise",
+      "type": "texture",
+      "path": "honey/noise.png"
+    },
+    {
+      "id": "slash-arc",
+      "type": "material",
+      "path": "materials/slash-arc.material"
+    },
+    {
+      "id": "arc",
+      "type": "mesh",
+      "path": "honey/arc.json"
+    },
+    {
+      "id": "honey-crown",
+      "type": "texture",
+      "path": "honey/honey-crown.png"
+    },
+    {
+      "id": "behind",
+      "type": "texture",
+      "path": "honey/behind.png"
+    },
+    {
+      "id": "burst-wash",
+      "type": "material",
+      "path": "materials/burst-wash.material"
+    },
+    {
+      "id": "burst-ground",
+      "type": "material",
+      "path": "materials/burst-ground.material"
+    },
+    {
+      "id": "honey-crown",
+      "type": "material",
+      "path": "materials/honey-crown.material"
+    },
+    {
+      "id": "burst-spray",
+      "type": "material",
+      "path": "materials/burst-spray.material"
+    },
+    {
+      "id": "burst-haze",
+      "type": "material",
+      "path": "materials/burst-haze.material"
+    },
+    {
+      "id": "burst-ring",
+      "type": "material",
+      "path": "materials/burst-ring.material"
+    },
+    {
+      "id": "gold-smear",
+      "type": "material",
+      "path": "materials/gold-smear.material"
+    },
+    {
+      "id": "gold-puff",
+      "type": "material",
+      "path": "materials/gold-puff.material"
+    },
+    {
+      "id": "ground",
+      "type": "mesh",
+      "path": "honey/ground.json"
+    },
+    {
+      "id": "honey-crown",
+      "type": "mesh",
+      "path": "honey/honey-crown.json"
+    },
+    {
+      "id": "specks",
+      "type": "mesh",
+      "path": "honey/specks.json"
+    },
+    {
+      "id": "card",
+      "type": "mesh",
+      "path": "honey/card.json"
+    },
+    {
+      "id": "honey/mirror.glsl",
+      "type": "shaderInclude",
+      "path": "honey/mirror.glsl"
+    },
+    {
+      "id": "honey/vat.glsl",
+      "type": "shaderInclude",
+      "path": "honey/vat.glsl"
+    },
+    {
+      "id": "honey-hand",
+      "type": "texture",
+      "path": "honey/honey-hand.png"
+    },
+    {
+      "id": "honey-skirt",
+      "type": "texture",
+      "path": "honey/honey-skirt.png"
+    },
+    {
+      "id": "honey-trail",
+      "type": "texture",
+      "path": "honey/honey-trail.png"
+    },
+    {
+      "id": "slam",
+      "type": "texture",
+      "path": "honey/slam.png"
+    },
+    {
+      "id": "honey-strands",
+      "type": "texture",
+      "path": "honey/honey-strands.png"
+    },
+    {
+      "id": "honey-hand",
+      "type": "material",
+      "path": "materials/honey-hand.material"
+    },
+    {
+      "id": "honey-skirt",
+      "type": "material",
+      "path": "materials/honey-skirt.material"
+    },
+    {
+      "id": "honey-trail",
+      "type": "material",
+      "path": "materials/honey-trail.material"
+    },
+    {
+      "id": "hand-drips",
+      "type": "material",
+      "path": "materials/hand-drips.material"
+    },
+    {
+      "id": "honey-mist",
+      "type": "material",
+      "path": "materials/honey-mist.material"
+    },
+    {
+      "id": "slam-stain",
+      "type": "material",
+      "path": "materials/slam-stain.material"
+    },
+    {
+      "id": "slam-impact",
+      "type": "material",
+      "path": "materials/slam-impact.material"
+    },
+    {
+      "id": "slam-star",
+      "type": "material",
+      "path": "materials/slam-star.material"
+    },
+    {
+      "id": "honey-strands",
+      "type": "material",
+      "path": "materials/honey-strands.material"
+    },
+    {
+      "id": "honey-hand",
+      "type": "mesh",
+      "path": "honey/honey-hand.json"
+    },
+    {
+      "id": "honey-skirt",
+      "type": "mesh",
+      "path": "honey/honey-skirt.json"
+    },
+    {
+      "id": "honey-trail",
+      "type": "mesh",
+      "path": "honey/honey-trail.json"
+    },
+    {
+      "id": "drips",
+      "type": "mesh",
+      "path": "honey/drips.json"
+    },
+    {
+      "id": "drops",
+      "type": "mesh",
+      "path": "honey/drops.json"
+    },
+    {
+      "id": "pool-floor",
+      "type": "mesh",
+      "path": "honey/pool-floor.json"
+    },
+    {
+      "id": "honey-strands",
+      "type": "mesh",
+      "path": "honey/honey-strands.json"
+    },
+    {
+      "id": "slam-floor",
+      "type": "mesh",
+      "path": "honey/slam-floor.json"
+    },
+    {
+      "id": "honey-jet",
+      "type": "texture",
+      "path": "honey/honey-jet.png"
+    },
+    {
+      "id": "honey-sheet",
+      "type": "texture",
+      "path": "honey/honey-sheet.png"
+    },
+    {
+      "id": "stain",
+      "type": "texture",
+      "path": "honey/stain.png"
+    },
+    {
+      "id": "hit-flash",
+      "type": "material",
+      "path": "materials/hit-flash.material"
+    },
+    {
+      "id": "honey-jet",
+      "type": "material",
+      "path": "materials/honey-jet.material"
+    },
+    {
+      "id": "honey-sheet",
+      "type": "material",
+      "path": "materials/honey-sheet.material"
+    },
+    {
+      "id": "honey-drops",
+      "type": "material",
+      "path": "materials/honey-drops.material"
+    },
+    {
+      "id": "hit-haze",
+      "type": "material",
+      "path": "materials/hit-haze.material"
+    },
+    {
+      "id": "honey-stain",
+      "type": "material",
+      "path": "materials/honey-stain.material"
+    },
+    {
+      "id": "honey-jet",
+      "type": "mesh",
+      "path": "honey/honey-jet.json"
+    },
+    {
+      "id": "honey-sheet",
+      "type": "mesh",
+      "path": "honey/honey-sheet.json"
+    },
+    {
+      "id": "stain",
+      "type": "mesh",
+      "path": "honey/stain.json"
+    }
+  ],
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "infos": [
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.0.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.0.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.0.render.material",
+        "message": "Material \"Honey • slash arc\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.0.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.0.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.0.render.material",
+        "message": "Material \"Honey • burst light on the floor\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.1.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.1.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.1.render.material",
+        "message": "Material \"Honey • burst on the floor\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.2.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.2.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.2.render.material",
+        "message": "Material \"Honey • honey-crown\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.3.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.3.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.3.render.material",
+        "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.4.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.4.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.4.render.material",
+        "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.5.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.5.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.5.render.material",
+        "message": "Material \"Honey • burst haze\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.6.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.6.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.6.render.material",
+        "message": "Material \"Honey • burst ring\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.7.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.7.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.7.render.material",
+        "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.8.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.8.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.8.render.material",
+        "message": "Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.9.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.9.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.9.render.material",
+        "message": "Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.0.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.0.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.0.render.material",
+        "message": "Material \"Honey • honey-hand\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.1.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.1.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.1.render.material",
+        "message": "Material \"Honey • honey-skirt\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.2.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.2.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.2.render.material",
+        "message": "Material \"Honey • honey-trail\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.3.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.3.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.3.render.material",
+        "message": "Material \"Honey • drops off the hand\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.4.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.4.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.4.render.material",
+        "message": "Material \"Honey • mist\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.5.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.5.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.5.render.material",
+        "message": "Material \"Honey • mist\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.6.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.6.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.6.render.material",
+        "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.7.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.7.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.7.render.material",
+        "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.8.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.8.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.8.render.material",
+        "message": "Material \"Honey • fingers around the slam\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.9.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.9.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.9.render.material",
+        "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.10.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.10.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.10.render.material",
+        "message": "Material \"Honey • slam on the floor\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.11.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.11.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.11.render.material",
+        "message": "Material \"Honey • slam star\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.12.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.12.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.12.render.material",
+        "message": "Material \"Honey • honey-strands\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.13.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.13.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.13.render.material",
+        "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.14.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.14.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.14.render.material",
+        "message": "Material \"Honey • fingers around the slam\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.15.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.15.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.15.render.material",
+        "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.16.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.16.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.16.render.material",
+        "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.17.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.17.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.17.render.material",
+        "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.18.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.18.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.18.render.material",
+        "message": "Material \"Honey • gold smear\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.19.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.19.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.19.render.material",
+        "message": "Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.0.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.0.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.0.render.material",
+        "message": "Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.1.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.1.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.1.render.material",
+        "message": "Material \"Honey • hit flash\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.2.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.2.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.2.render.material",
+        "message": "Material \"Honey • honey-jet\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.3.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.3.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.3.render.material",
+        "message": "Material \"Honey • honey-sheet\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.4.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.4.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.4.render.material",
+        "message": "Material \"Honey • loose drops\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.5.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.5.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.5.render.material",
+        "message": "Material \"Honey • hit haze\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.6.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.6.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.6.render.material",
+        "message": "Material \"Honey • burst spray\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.7.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.7.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.7.render.material",
+        "message": "Material \"Honey • floor stain\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.8.render.depthTest",
+        "message": "depthTest exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "unsupported-module",
+        "path": "emitters.8.render.depthInk",
+        "message": "depthInk exports as deterministic Pixi 2.5D draw-order/ink semantics, not GPU depth-buffer rendering.",
+        "backend": "pixi2d"
+      },
+      {
+        "severity": "info",
+        "code": "material-shader-backend",
+        "path": "emitters.8.render.material",
+        "message": "Material \"Honey • gold puff\" is hand-written GLSL. Only the Three backend with WebGLRenderer draws it.",
+        "backend": "pixi2d"
+      }
+    ],
+    "blockers": []
+  }
+}

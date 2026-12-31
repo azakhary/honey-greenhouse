@@ -1,0 +1,75 @@
+{
+  "id": "burst-ground",
+  "name": "Honey • burst on the floor",
+  "blend": "normal",
+  "nodes": [],
+  "edges": [],
+  "outputs": {},
+  "params": [
+    {
+      "name": "first",
+      "type": "float",
+      "group": "Time",
+      "default": 0,
+      "min": 0,
+      "max": 1000
+    },
+    {
+      "name": "frames",
+      "type": "float",
+      "group": "Time",
+      "default": 60,
+      "min": 1,
+      "max": 1000
+    },
+    {
+      "name": "fire",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.6,
+        0.216,
+        0.0076,
+        1
+      ]
+    },
+    {
+      "name": "tint",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.52,
+        0.1646,
+        0.021,
+        1
+      ]
+    },
+    {
+      "name": "noise",
+      "type": "texture",
+      "group": "Look",
+      "default": "honey/noise.png",
+      "textureWrap": "repeat",
+      "filter": "linear",
+      "mipmaps": true
+    }
+  ],
+  "code": {
+    "version": 1,
+    "base": "raw",
+    "common": "varying vec2 vAt;\nfloat heat(float f) {\n  float v = 1.0;\n  v = mix(v, 1.2, clamp((f - 138.0) / 3.0, 0.0, 1.0));\n  v = mix(v, 0.8, clamp((f - 141.0) / 3.0, 0.0, 1.0));\n  v = mix(v, 0.0, clamp((f - 144.0) / 5.0, 0.0, 1.0));\n  return v;\n}\nfloat front(float f) {\n  float v = 2.0;\n  v = mix(v, 4.0, clamp((f - 141.0) / 5.0, 0.0, 1.0));\n  v = mix(v, 5.0, clamp((f - 146.0) / 6.0, 0.0, 1.0));\n  v = mix(v, 6.0, clamp((f - 152.0) / 8.0, 0.0, 1.0));\n  v = mix(v, 6.6, clamp((f - 160.0) / 16.0, 0.0, 1.0));\n  return v;\n}\nfloat misty(float f) {\n  float v = 0.0;\n  v = mix(v, 1.0, clamp((f - 142.0) / 5.0, 0.0, 1.0));\n  v = mix(v, 0.95, clamp((f - 147.0) / 7.0, 0.0, 1.0));\n  v = mix(v, 0.6, clamp((f - 154.0) / 6.0, 0.0, 1.0));\n  v = mix(v, 0.25, clamp((f - 160.0) / 10.0, 0.0, 1.0));\n  v = mix(v, 0.0, clamp((f - 170.0) / 8.0, 0.0, 1.0));\n  return v;\n}\n",
+    "vertex": "void main() { vAt = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }\n",
+    "fragment": "void main() {\n  float f = first + nfxParticleLife * frames, r = length(vAt); vec2 dir = vAt / max(r, 1e-3);\n  float ray = texture2D(noise, dir * 0.9 + r * 0.03, 2.0).r;\n  // Very soft clouds that lie over the floor and are dragged outwards. No edge anywhere, so they read as the crown's own haze.\n  vec2 drift = vAt - dir * (f - 138.0) * 0.035; float cloud = texture2D(noise, drift * 0.045, 4.0).r * 0.65 + texture2D(noise, drift.yx * 0.085 + 0.3, 4.0).r * 0.35;\n  float hot = heat(f) * smoothstep(1.7, 0.1, r + (ray - 0.5) * 0.9) * (0.35 + 1.1 * smoothstep(0.35, 0.75, ray));\n  float edge = front(f), mist = pow(smoothstep(edge * 1.1, edge * 0.2, r + (cloud - 0.5) * 2.0), 1.4) * (0.45 + 0.9 * cloud) * misty(f);\n  vec3 c = fire.rgb * hot + tint.rgb * mist;\n  gl_FragColor = vec4(c, clamp(hot * 0.5 + mist * 0.55, 0.0, 1.0));\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n  float honeyRelease=1.-smoothstep(0.76,.989,nfxParticleLife);\n  gl_FragColor*=honeyRelease;\n}\n",
+    "state": {
+      "blending": "premultiplied",
+      "transparent": true,
+      "depthTest": true,
+      "depthWrite": false,
+      "side": "double",
+      "polygonOffset": [
+        -3,
+        -3
+      ]
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "burst-spray",
+  "name": "Honey • burst spray",
+  "blend": "normal",
+  "nodes": [],
+  "edges": [],
+  "outputs": {},
+  "params": [
+    {
+      "name": "frames",
+      "type": "float",
+      "group": "Time",
+      "default": 40,
+      "min": 1,
+      "max": 400
+    },
+    {
+      "name": "seconds",
+      "type": "float",
+      "group": "Time",
+      "default": 0.4,
+      "min": 0.05,
+      "max": 3
+    },
+    {
+      "name": "spread",
+      "type": "float",
+      "group": "Time",
+      "default": 0.04,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "start",
+      "type": "float",
+      "group": "Throw",
+      "default": 0.9,
+      "min": 0,
+      "max": 60
+    },
+    {
+      "name": "height",
+      "type": "float",
+      "group": "Throw",
+      "default": 0.1,
+      "min": 0,
+      "max": 60
+    },
+    {
+      "name": "slow",
+      "type": "float",
+      "group": "Throw",
+      "default": 5,
+      "min": 0,
+      "max": 60
+    },
+    {
+      "name": "fast",
+      "type": "float",
+      "group": "Throw",
+      "default": 20,
+      "min": 0,
+      "max": 60
+    },
+    {
+      "name": "lowest",
+      "type": "float",
+      "group": "Throw",
+      "default": 0,
+      "min": 0,
+      "max": 60
+    },
+    {
+      "name": "highest",
+      "type": "float",
+      "group": "Throw",
+      "default": 4,
+      "min": 0,
+      "max": 60
+    },
+    {
+      "name": "gravity",
+      "type": "float",
+      "group": "Throw",
+      "default": 14,
+      "min": 0,
+      "max": 60
+    },
+    {
+      "name": "drag",
+      "type": "float",
+      "group": "Throw",
+      "default": 3,
+      "min": 0,
+      "max": 60
+    },
+    {
+      "name": "bottom",
+      "type": "float",
+      "group": "Throw",
+      "default": 0,
+      "min": -10,
+      "max": 0
+    },
+    {
+      "name": "size",
+      "type": "float",
+      "group": "Look",
+      "default": 0.02,
+      "min": 0.002,
+      "max": 0.1
+    },
+    {
+      "name": "deep",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.09,
+        0.019,
+        0.0009,
+        1
+      ]
+    },
+    {
+      "name": "thin",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.62,
+        0.275,
+        0.019,
+        1
+      ]
+    }
+  ],
+  "code": {
+    "version": 1,
+    "base": "raw",
+    "common": "varying vec2 vAt; varying float vLit;\n",
+    "vertex": "attribute vec4 seed;\nvec3 fly(float t) {\n  float a = seed.x * 6.28318, d = (1.0 - exp(-drag * t)) / drag, v = mix(slow, fast, seed.y * seed.y), up = mix(lowest, highest, seed.z);\n  vec3 way = vec3(cos(a), 0.0, sin(a));\n  return way * (start * (0.75 + 0.5 * seed.w) + v * d) + vec3(0.0, height * seed.w + up * d - 0.5 * gravity * t * t, 0.0);\n}\n\n    void main(){\n      vAt=position.xy;\n      vLit=fract(seed.y*9.7);\n      float age=nfxParticleLife*frames/60.-fract(seed.z*11.3)*spread;\n      float radius=size*(.52+1.62*pow(fract(seed.y*7.3),3.));\n      if(age<0.){ gl_Position=vec4(2.,2.,2.,1.); return; }\n      float floorY=(.008-modelMatrix[3].y)/modelMatrix[1].y;\n      vec3 p=fly(age);\n      float contact=0.;\n      if(p.y<=floorY && fly(age+.004).y<p.y){\n        float a=0., b=age;\n        for(int k=0;k<10;k++){\n          float mid=.5*(a+b);\n          if(fly(mid).y>floorY)a=mid;else b=mid;\n        }\n        contact=age-b+.0001;\n        p=fly(b); p.y=floorY;\n      }\n      if(contact>0.){\n        float hold=.29+.22*seed.w;\n        float sizeAtRest=radius*(.86+.86*smoothstep(0.,.066,contact))*(1.-smoothstep(.13,hold,contact));\n        p.xz+=position.xy*sizeAtRest*vec2(1.13,.91);\n        gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);\n      }else{\n        p.y=max(floorY,p.y);\n        vec4 a=modelViewMatrix*vec4(p,1.);\n        vec2 dv=(modelViewMatrix*vec4(fly(age+.012)-p,0.)).xy;\n        float len=length(dv);\n        vec2 dir=len>.00001?dv/len:vec2(1.,0.);\n        a.xy+=dir*position.x*(radius+min(.42*len,2.8*radius))+vec2(-dir.y,dir.x)*position.y*radius;\n        gl_Position=projectionMatrix*a;\n      }\n    }",
+    "fragment": "\nconst vec3 amber=vec3(.37,.109,.015);\nconst vec3 syrup=vec3(.64,.218,.020);\nconst vec3 gold=vec3(.94,.408,.041);\nconst vec3 lemon=vec3(1.12,.61,.137);\nconst vec3 cream=vec3(1.29,.925,.445);\nfloat band(float t,float x){\n  float w=.072+min(.10,fwidth(x)*.6);\n  return smoothstep(t-w,t+w,x);\n}\nvoid main() {\n  // A bead of honey: dark towards the edge the light comes from, light gathered on the far side, one small lamp in it.\n  float r = dot(vAt, vAt); if (r > 1.0) discard;\n  vec3 c = mix(deep.rgb, thin.rgb, 0.18 + smoothstep(0.65, -0.65, vAt.y + 0.25 * vAt.x) * 0.55 + 0.15 * r) + vec3(1.1, 0.95, 0.65) * smoothstep(0.20, 0.06, length(vAt - vec2(-0.25, 0.42))) * vLit;\n  \n      vec3 paint=mix(syrup,gold,smoothstep(-.72,.2,vAt.y-.35*vAt.x));\n      paint=mix(paint,lemon,1.-smoothstep(.1,.55,length(vAt-vec2(-.26,.38))));\n      gl_FragColor=vec4(paint,1.);\n    \n#include <tonemapping_fragment>\n  #include <colorspace_fragment>\n  float honeyRelease=1.-smoothstep(0.76,.989,nfxParticleLife);\n  gl_FragColor*=honeyRelease;\n}\n",
+    "state": {
+      "blending": "premultiplied",
+      "transparent": true,
+      "depthTest": true,
+      "depthWrite": false,
+      "side": "double"
+    },
+    "attributes": [
+      "seed"
+    ]
+  }
+}

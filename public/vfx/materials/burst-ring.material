@@ -1,0 +1,59 @@
+{
+  "id": "burst-ring",
+  "name": "Honey • burst ring",
+  "blend": "normal",
+  "nodes": [],
+  "edges": [],
+  "outputs": {},
+  "params": [
+    {
+      "name": "first",
+      "type": "float",
+      "group": "Time",
+      "default": 0,
+      "min": 0,
+      "max": 1000
+    },
+    {
+      "name": "frames",
+      "type": "float",
+      "group": "Time",
+      "default": 60,
+      "min": 1,
+      "max": 1000
+    },
+    {
+      "name": "strength",
+      "type": "float",
+      "group": "Look",
+      "default": 1,
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "tint",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.34,
+        0.0974,
+        0.014,
+        1
+      ]
+    }
+  ],
+  "code": {
+    "version": 1,
+    "base": "raw",
+    "common": "varying vec2 vAt;\nfloat size(float f) {\n  float v = 3.6;\n  v = mix(v, 4.7, clamp((f - 143.0) / 4.0, 0.0, 1.0));\n  v = mix(v, 5.8, clamp((f - 147.0) / 3.0, 0.0, 1.0));\n  v = mix(v, 6.8, clamp((f - 150.0) / 5.0, 0.0, 1.0));\n  return v;\n}\n",
+    "vertex": "void main() {\n  float f = first + nfxParticleLife * frames; vAt = position.xy;\n  vec4 at = modelViewMatrix * vec4(0.0, 1.2, 0.0, 1.0); at.xy += position.xy * size(f) * 1.08;\n  gl_Position = projectionMatrix * at;\n}\n",
+    "fragment": "void main() {\n  float life = nfxParticleLife, r = length(vAt) * 1.08, s = smoothstep(0.88, 0.99, r) * smoothstep(1.06, 1.0, r) * smoothstep(0.0, 0.25, life) * smoothstep(1.0, 0.5, life) * strength;\n  s *= smoothstep(0.62, 0.97, abs(vAt.x) / max(length(vAt), 1e-3)); // only the two sides show\n  gl_FragColor = vec4(tint.rgb * s, s * 0.3);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n  float honeyRelease=1.-smoothstep(0.76,.989,nfxParticleLife);\n  gl_FragColor*=honeyRelease;\n}\n",
+    "state": {
+      "blending": "premultiplied",
+      "transparent": true,
+      "depthTest": false,
+      "depthWrite": false,
+      "side": "double"
+    }
+  }
+}

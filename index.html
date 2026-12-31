@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#dde1e8">
+  <link rel="icon" href="./helmet.svg">
+  <title>Honey • Greenhouse</title>
+  <link rel="stylesheet" href="./src/shell.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Honey. Click or hold and drag to run. Tap enemies to attack. Skills unlock from 1 through 8." tabindex="0"></canvas>
+  <div id="hud" hidden>
+    <header>
+      <div class="brand"><img src="./helmet.svg" alt=""><strong>HONEY</strong><i></i></div>
+      <div class="tools">
+        <button id="grass" aria-pressed="true" aria-label="Grass" title="Hide grass (G)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20c0-5-1-8-4-11 5 1 7 4 8 8C10 10 12 5 17 3c-3 4-4 8-4 14 2-5 5-7 9-8-3 3-5 7-5 11"/></svg>
+        </button>
+        <button id="audio" aria-label="Mute audio" title="Mute audio (M)">
+          <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path class="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/><path class="quiet" d="m16 10 5 5m-5 0 5-5"/></svg>
+        </button>
+        <button id="expand" title="Full screen (F)" aria-label="Full screen">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+        </button>
+      </div>
+    </header>
+    <div id="hint"><svg viewBox="0 0 18 22"><rect x="2" y="1" width="14" height="20" rx="7"/><path d="M9 5v4"/></svg><span>Tap enemies · Drag to move</span></div>
+  </div>
+  <div id="loader" role="status">
+    <img src="./helmet.svg" alt="">
+    <b>HONEY</b>
+    <div class="meter"><i></i></div>
+    <span>Loading the studio</span>
+  </div>
+  <script type="module" src="/src/game.js"></script>
+</body>
+</html>

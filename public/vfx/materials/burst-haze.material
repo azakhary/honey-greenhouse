@@ -1,0 +1,105 @@
+{
+  "id": "burst-haze",
+  "name": "Honey • burst haze",
+  "blend": "normal",
+  "nodes": [],
+  "edges": [],
+  "outputs": {},
+  "params": [
+    {
+      "name": "first",
+      "type": "float",
+      "group": "Time",
+      "default": 0,
+      "min": 0,
+      "max": 1000
+    },
+    {
+      "name": "frames",
+      "type": "float",
+      "group": "Time",
+      "default": 60,
+      "min": 1,
+      "max": 1000
+    },
+    {
+      "name": "shift",
+      "type": "vec3",
+      "group": "Place",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "wide",
+      "type": "float",
+      "group": "Place",
+      "default": 2,
+      "min": 0.1,
+      "max": 8
+    },
+    {
+      "name": "tall",
+      "type": "float",
+      "group": "Place",
+      "default": 1,
+      "min": 0.1,
+      "max": 8
+    },
+    {
+      "name": "strength",
+      "type": "float",
+      "group": "Look",
+      "default": 0.55,
+      "min": 0,
+      "max": 6
+    },
+    {
+      "name": "tint",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.08,
+        0.022,
+        0.0012,
+        1
+      ]
+    },
+    {
+      "name": "fresh",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.27,
+        0.082,
+        0.0032,
+        1
+      ]
+    },
+    {
+      "name": "noise",
+      "type": "texture",
+      "group": "Look",
+      "default": "honey/noise.png",
+      "textureWrap": "repeat",
+      "filter": "linear",
+      "mipmaps": true
+    }
+  ],
+  "code": {
+    "version": 1,
+    "base": "raw",
+    "common": "varying vec2 vAt;\nfloat thick(float f) {\n  float v = 0.0;\n  v = mix(v, 0.8, clamp((f - 143.0) / 7.0, 0.0, 1.0));\n  v = mix(v, 1.0, clamp((f - 150.0) / 8.0, 0.0, 1.0));\n  v = mix(v, 0.55, clamp((f - 158.0) / 10.0, 0.0, 1.0));\n  v = mix(v, 0.0, clamp((f - 168.0) / 12.0, 0.0, 1.0));\n  return v;\n}\nfloat bright(float f) {\n  float v = 1.0;\n  v = mix(v, 0.8, clamp((f - 143.0) / 17.0, 0.0, 1.0));\n  v = mix(v, 0.3, clamp((f - 160.0) / 26.0, 0.0, 1.0));\n  return v;\n}\n",
+    "vertex": "void main() {\n  vAt = position.xy; vec4 at = modelViewMatrix * vec4(shift, 1.0); at.xy += position.xy * vec2(wide, tall); at.z += 0.3;\n  gl_Position = projectionMatrix * at;\n}\n",
+    "fragment": "void main() {\n  // Golden dust hanging over the honey like pollen: thick at the bottom, torn into rising wisps above, with grain in it.\n  float f = first + nfxParticleLife * frames, t = f / 60.0; vec2 p = vAt * vec2(wide, tall);\n  vec2 bend = vec2(texture2D(noise, p * 0.14 + vec2(0.0, -t * 0.05), 3.0).r, texture2D(noise, p.yx * 0.14 + vec2(t * 0.04, 0.3), 3.0).r) - 0.5;\n  float cloud = texture2D(noise, p * vec2(0.17, 0.12) + bend * 0.30 + vec2(t * 0.02, -t * 0.09), 2.5).r, wisp = texture2D(noise, p * vec2(0.42, 0.16) + bend * 0.45 + vec2(0.2, -t * 0.15), 1.5).r, grain = texture2D(noise, p * 1.9 + vec2(0.0, -t * 0.3)).b;\n  float body = exp(-2.6 * vAt.x * vAt.x - 2.2 * (vAt.y + 0.30) * (vAt.y + 0.30)) * smoothstep(1.0, 0.72, length(vAt));\n  float s = body * smoothstep(0.30, 0.78, cloud * 0.62 + wisp * 0.45 + 0.10 * body) * (0.82 + 0.36 * grain) * thick(f);\n  float a = 1.0 - exp(-s * strength); vec3 c = mix(tint.rgb, fresh.rgb, bright(f) * smoothstep(0.4, 0.8, wisp));\n  gl_FragColor = vec4(c * a, a);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n  float honeyRelease=1.-smoothstep(0.76,.989,nfxParticleLife);\n  gl_FragColor*=honeyRelease;\n}\n",
+    "state": {
+      "blending": "premultiplied",
+      "transparent": true,
+      "depthTest": false,
+      "depthWrite": false,
+      "side": "double"
+    }
+  }
+}

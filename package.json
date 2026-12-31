@@ -1,0 +1,19 @@
+{
+  "name": "honey-greenhouse",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "nixie-fx": "https://github.com/azakhary/nixie-fx/releases/download/v0.1.28/nixie-fx-0.1.28.tgz",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.2"
+  },
+  "license": "MIT"
+}

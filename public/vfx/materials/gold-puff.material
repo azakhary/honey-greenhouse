@@ -1,0 +1,60 @@
+{
+  "id": "gold-puff",
+  "name": "Honey • gold puff",
+  "blend": "normal",
+  "nodes": [],
+  "edges": [],
+  "outputs": {},
+  "params": [
+    {
+      "name": "size",
+      "type": "float",
+      "group": "Look",
+      "default": 2.6,
+      "min": 0.2,
+      "max": 4
+    },
+    {
+      "name": "strength",
+      "type": "float",
+      "group": "Look",
+      "default": 1.9,
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "tint",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.8,
+        0.2859,
+        0.021,
+        1
+      ]
+    },
+    {
+      "name": "noise",
+      "type": "texture",
+      "group": "Look",
+      "default": "honey/noise.png",
+      "textureWrap": "repeat",
+      "filter": "linear",
+      "mipmaps": true
+    }
+  ],
+  "code": {
+    "version": 1,
+    "base": "raw",
+    "common": "varying vec2 vAt;\n",
+    "vertex": "void main() {\n  vAt = position.xy;\n  vec4 at = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);\n  at.xy += position.xy * size * length(modelMatrix[0].xyz) * (0.8 + 0.45 * nfxParticleLife);\n  gl_Position = projectionMatrix * at;\n}\n",
+    "fragment": "void main() {\n  float life = nfxParticleLife, r = length(vAt);\n  float a = texture2D(noise, vAt * 0.23 + vec2(0.1, life * 0.05), 3.0).r, b = texture2D(noise, vAt.yx * 0.4 + vec2(life * 0.1, 0.6), 3.0).r;\n  float shape = smoothstep(1.0, 0.0, r + (a - 0.5) * 0.35 + (b - 0.5) * 0.15);\n  float on = smoothstep(0.0, 0.22, life) * pow(1.0 - life, 1.3) * strength;\n  shape = pow(shape, 1.6) * on;\n  gl_FragColor = vec4(tint.rgb * shape * 0.6, shape * 0.38);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n  float honeyRelease=1.-smoothstep(0.76,.989,nfxParticleLife);\n  gl_FragColor*=honeyRelease;\n}\n",
+    "state": {
+      "blending": "premultiplied",
+      "transparent": true,
+      "depthTest": false,
+      "depthWrite": false,
+      "side": "double"
+    }
+  }
+}

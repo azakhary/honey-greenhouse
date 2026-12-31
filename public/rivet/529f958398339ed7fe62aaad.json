@@ -1,0 +1,1 @@
+{"metadata":{"version":4.6,"type":"BufferGeometry"},"type":"BufferGeometry","name":"sheet","data":{"attributes":{"position":{"itemSize":3,"type":"Float32Array","array":[-3.95,0.022,-3.95,-3.95,0.022,3.95,3.95,0.022,-3.95,3.95,0.022,3.95],"normalized":false}},"index":{"type":"Uint16Array","array":[0,1,2,2,1,3]}}}

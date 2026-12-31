@@ -1,0 +1,244 @@
+{
+  "id": "honey-strands",
+  "name": "Honey • honey-strands",
+  "blend": "normal",
+  "nodes": [],
+  "edges": [],
+  "outputs": {},
+  "params": [
+    {
+      "name": "deep",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.09,
+        0.019,
+        0.0009,
+        1
+      ]
+    },
+    {
+      "name": "mid",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.27,
+        0.08,
+        0.0028,
+        1
+      ]
+    },
+    {
+      "name": "thin",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.62,
+        0.275,
+        0.019,
+        1
+      ]
+    },
+    {
+      "name": "heat",
+      "type": "float",
+      "group": "Look",
+      "default": 0,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "cool",
+      "type": "float",
+      "group": "Look",
+      "default": 0.16,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "glow",
+      "type": "float",
+      "group": "Look",
+      "default": 0.16,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "rough",
+      "type": "float",
+      "group": "Look",
+      "default": 0.09,
+      "min": 0.02,
+      "max": 1
+    },
+    {
+      "name": "sheen",
+      "type": "float",
+      "group": "Look",
+      "default": 0.8,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "dense",
+      "type": "float",
+      "group": "Look",
+      "default": 1,
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "clear",
+      "type": "float",
+      "group": "Look",
+      "default": 0.75,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "waves",
+      "type": "float",
+      "group": "Look",
+      "default": 0.1,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "bubbles",
+      "type": "float",
+      "group": "Look",
+      "default": 0,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "wake",
+      "type": "float",
+      "group": "Look",
+      "default": 0,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "backlit",
+      "type": "float",
+      "group": "Look",
+      "default": 0.25,
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "gloom",
+      "type": "float",
+      "group": "Look",
+      "default": 0,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "vat",
+      "type": "texture",
+      "group": "Bake",
+      "default": "honey/honey-strands.png",
+      "filter": "nearest",
+      "mipmaps": false,
+      "flipY": false,
+      "textureWrap": "clamp"
+    },
+    {
+      "name": "vatWidth",
+      "type": "float",
+      "group": "Bake",
+      "default": 1664
+    },
+    {
+      "name": "vatVerts",
+      "type": "float",
+      "group": "Bake",
+      "default": 9033
+    },
+    {
+      "name": "vatStride",
+      "type": "float",
+      "group": "Bake",
+      "default": 81099
+    },
+    {
+      "name": "vatFrames",
+      "type": "float",
+      "group": "Bake",
+      "default": 59
+    },
+    {
+      "name": "vatSpan",
+      "type": "float",
+      "group": "Bake",
+      "default": 59
+    },
+    {
+      "name": "vatLow",
+      "type": "vec3",
+      "group": "Bake",
+      "default": [
+        -3.352992534637451,
+        -0.0542885884642601,
+        -2.9858109951019287
+      ]
+    },
+    {
+      "name": "vatSize",
+      "type": "vec3",
+      "group": "Bake",
+      "default": [
+        6.307064533233643,
+        3.818372964859009,
+        6.152960300445557
+      ]
+    },
+    {
+      "name": "behind",
+      "type": "texture",
+      "group": "Look",
+      "default": "honey/behind.png"
+    }
+  ],
+  "code": {
+    "version": 1,
+    "base": "standard",
+    "standard": {
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.17,
+      "metalness": 0
+    },
+    "common": "#include \"honey/mirror.glsl\"\nvarying float vThick, vOpen;\nvarying vec3 vSpot;\n/** Slow swells on the skin: honey is too thick for small waves, so they are broad and die out quickly towards the fine end. */\nvec3 ripple(vec3 p) {\n  vec3 w = p + 0.16 * sin(p.yzx * 3.7 + 1.3) + 0.06 * sin(p.zxy * 7.9);\n  return cos(w * 8.0 + w.yzx * 5.0) * 0.62 + cos(w.zxy * 16.0 + w * 9.0 + 2.0) * 0.30 + cos(w.yzx * 31.0 + w * 12.0) * 0.08;\n}\n/** Air caught under the skin: small round bubbles, x how bright their lit rim is, y how dark the other side. */\nvec2 trapped(vec2 p, vec2 lean) {\n  vec2 sum = vec2(0.0);\n  for (int k = 0; k < 2; k++) {\n    float scale = k == 0 ? 4.6 : 7.5; vec2 q = (p - lean * (k == 0 ? 0.035 : 0.015)) * scale + float(k) * 7.3, c = floor(q), h = fract(sin(vec2(dot(c, vec2(127.1, 311.7)), dot(c, vec2(269.5, 183.3)))) * 43758.5453);\n    float on = step(fract(h.x * 17.7 + h.y * 3.1), 0.26), size = 0.07 + 0.17 * h.x * h.x; vec2 d = (q - c - 0.28 - 0.44 * h) / size; float r = length(d), up = dot(d, vec2(-0.5, -0.86));\n    float rim = smoothstep(0.55, 0.92, r) * smoothstep(1.12, 0.98, r);\n    sum += on * vec2(rim * smoothstep(-0.2, 0.9, -up) + 1.6 * smoothstep(0.32, 0.10, length(d - vec2(-0.32, -0.42))), rim * smoothstep(-0.1, 0.9, up));\n  }\n  return sum;\n}\n",
+    "vertex": "attribute float corner;\n#include \"honey/vat.glsl\"\n",
+    "fragment": "\nconst vec3 amber=vec3(.37,.109,.015);\nconst vec3 syrup=vec3(.64,.218,.020);\nconst vec3 gold=vec3(.94,.408,.041);\nconst vec3 lemon=vec3(1.12,.61,.137);\nconst vec3 cream=vec3(1.29,.925,.445);\nfloat band(float t,float x){\n  float w=.072+min(.10,fwidth(x)*.6);\n  return smoothstep(t-w,t+w,x);\n}\n\n",
+    "vertexChunks": {
+      "beginnormal_vertex": "vec4 vatS = vatShape(vatVertex());\nfloat vatB = floor(vatS.w * 255.0 + 0.5);\nvThick = floor(vatB / 16.0) / 15.0;\nvOpen = 1.0 - mod(vatB, 16.0) / 15.0;\nvec3 objectNormal = vatS.xyz;\n#ifdef USE_TANGENT\nvec3 objectTangent = vec3(tangent.xyz);\n#endif",
+      "begin_vertex": "vec3 transformed = vatPosition(vatVertex());\nvSpot = transformed;"
+    },
+    "fragmentChunks": {
+      "color_fragment": "#include <color_fragment>\nvec3 swell = ripple(vSpot * 0.62 + 3.0); float open = smoothstep(0.0, 0.85, vOpen);\nfloat still = wake > 0.0 ? smoothstep(wake - 0.05, wake + 0.12, nfxParticleLife) : 1.0; // stirred honey has air in it: pale and cloudy, it clears as it settles\n// Gloom: thick honey near the floor lets no light through.\nfloat lit = mix(1.0, 0.50 + 0.50 * smoothstep(0.1, 2.3, vSpot.y + 0.35 * swell.z - 0.25 * vSpot.z), gloom);",
+      "emissivemap_fragment": "\n      #include <emissivemap_fragment>\n      float solid=smoothstep(.04,1.,vThick*dense+.18*(1.-open));\n      float ember=heat*(1.-smoothstep(-.08,.15,nfxParticleLife-cool));",
+      "roughnessmap_fragment": "float roughnessFactor = rough;",
+      "aomap_fragment": "#include <aomap_fragment>",
+      "normal_fragment_maps": "#include <normal_fragment_maps>",
+      "opaque_fragment": "\n    vec3 p=vSpot;\n    float altitude=clamp(p.y*0.410,0.,1.);\n    vec2 radial=p.xz*inversesqrt(dot(p.xz,p.xz)+.35);\n    float sun=dot(radial,vec2(-.86,.51));\n    float fold=sin(p.x*2.4+p.z*.82+.7*sin(p.z*1.5))*.57+cos(p.z*2.1-p.y)*.43;\n    float field=.09+.73*altitude+.12*sun+.088*fold;\n    float diffuse=dot(normalize(normal),normalize(vec3(-.42,.75,.53)))*.5+.5;\n    float tone=mix(field,-.12+1.02*diffuse,.31);\n    float clearHoney=.52-.52*solid;\n    tone+=.13*(open-.65)+.065*clearHoney;\n    vec3 tint=mix(amber,syrup,smoothstep(-.10,.32,tone));\n    tint=mix(tint,gold,smoothstep(.28,.51,tone));\n    tint=mix(tint,lemon,smoothstep(.62,.90,tone));\n    float crest=smoothstep(.78,1.04,tone+.045*fold);\n    tint=mix(tint,cream,crest*.60);\n    tint*=mix(.83,1.,smoothstep(.1,.88,open));\n    vec3 floorHoney=mix(syrup,gold,.56+.31*fold);\n    tint=mix(floorHoney,tint,smoothstep(.012,.19,p.y));\n    tint=mix(tint,mix(gold,lemon,.53+.26*sun),ember*.58);\n    float honeyRelease=1.-smoothstep(0.63+.026*fold,.992,nfxParticleLife);\n    if(honeyRelease<.003)discard;\n    gl_FragColor=vec4(tint,honeyRelease);\n  "
+    },
+    "attributes": [
+      "corner"
+    ],
+    "state": {
+      "blending": "normal",
+      "transparent": true,
+      "depthTest": true,
+      "depthWrite": true,
+      "side": "double"
+    }
+  }
+}

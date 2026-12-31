@@ -1,0 +1,152 @@
+{
+  "id": "slash-arc",
+  "name": "Honey • slash arc",
+  "blend": "normal",
+  "nodes": [],
+  "edges": [],
+  "outputs": {},
+  "params": [
+    {
+      "name": "start",
+      "type": "float",
+      "group": "Swing",
+      "default": 60,
+      "min": -360,
+      "max": 360,
+      "scope": "effect"
+    },
+    {
+      "name": "sweep",
+      "type": "float",
+      "group": "Swing",
+      "default": -240,
+      "min": -360,
+      "max": 360,
+      "scope": "effect"
+    },
+    {
+      "name": "radius",
+      "type": "float",
+      "group": "Swing",
+      "default": 2.31,
+      "min": 0.5,
+      "max": 6,
+      "scope": "effect"
+    },
+    {
+      "name": "ease",
+      "type": "float",
+      "group": "Swing",
+      "default": 2,
+      "min": 1,
+      "max": 3,
+      "scope": "effect"
+    },
+    {
+      "name": "height",
+      "type": "float",
+      "group": "Swing",
+      "default": 0.75,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "width",
+      "type": "float",
+      "group": "Swing",
+      "default": 0.46,
+      "min": 0.1,
+      "max": 1
+    },
+    {
+      "name": "arrive",
+      "type": "float",
+      "group": "Swing",
+      "default": 0.37,
+      "min": 0.1,
+      "max": 1,
+      "scope": "effect"
+    },
+    {
+      "name": "show",
+      "type": "float",
+      "group": "Swing",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "scope": "effect"
+    },
+    {
+      "name": "lead",
+      "type": "float",
+      "group": "Swing",
+      "default": 0.12,
+      "min": 0,
+      "max": 0.5
+    },
+    {
+      "name": "heat",
+      "type": "float",
+      "group": "Look",
+      "default": 1,
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "fire",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        1.7,
+        0.7746,
+        0.0214,
+        1
+      ]
+    },
+    {
+      "name": "wash",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.17,
+        0.043,
+        0.0042,
+        1
+      ]
+    },
+    {
+      "name": "smoke",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.062,
+        0.0185,
+        0.0018,
+        1
+      ]
+    },
+    {
+      "name": "noise",
+      "type": "texture",
+      "group": "Look",
+      "default": "honey/noise.png",
+      "textureWrap": "repeat",
+      "filter": "linear",
+      "mipmaps": true
+    }
+  ],
+  "code": {
+    "version": 1,
+    "base": "raw",
+    "common": "varying vec2 vAcross; // x along the cut in metres behind the head, y 0 inside to 1 at the edge\nvarying vec2 vAlong;  // x metres from the start, y share of the whole swing\nvarying float vHead;\n",
+    "vertex": "float headAt(float life) { float t = clamp(life / arrive, 0.0, 1.0); return 1.0 - pow(1.0 - mix(lead, 1.0, t), ease); }\nvoid main() {\n  float head = headAt(nfxParticleLife), s = uv.x * head, a = radians(start + sweep * s);\n  float whole = abs(radians(sweep)) * radius, behind = (head - s) * whole;\n  float wide = width * radius * mix(0.30, 1.0, smoothstep(0.0, 3.2, s * whole)) * mix(0.8, 1.0, smoothstep(0.0, 1.2, behind));\n  float across = uv.y * 1.12, k = radius - (1.0 - across) * wide;\n  vAcross = vec2(behind, across); vAlong = vec2(s * whole, s); vHead = head;\n  vec3 p = vec3(cos(a) * k, height + 0.24 * (1.0 - across) + 0.05 * sin(a * 2.0), -sin(a) * k);\n  gl_Position = show < 0.5 ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * modelViewMatrix * vec4(p, 1.0);\n}\n",
+    "fragment": "\nconst vec3 amber=vec3(.184,.042,.002);\nconst vec3 syrup=vec3(.474,.115,.002);\nconst vec3 gold=vec3(.936,.351,.006);\nconst vec3 lemon=vec3(1.26,.609,.024);\nconst vec3 cream=vec3(2.4,1.88,.94);\nfloat band(float t,float x){\n  float w=.072+min(.10,fwidth(x)*.6);\n  return smoothstep(t-w,t+w,x);\n}\n/** Syrup to molten gold: brown, amber, gold, pale yellow. */\nvec3 burn(float h) {\n  return vec3(1.30 * smoothstep(0.02, 0.75, h), 0.80 * pow(smoothstep(0.02, 1.20, h), 1.70), 0.16 * pow(smoothstep(0.55, 1.25, h), 2.0)) + fire.rgb * 0.10 * smoothstep(0.0, 0.3, h);\n}\n/** A tongue: a point at `tip` metres behind the head that swells to `half_` across at `full`. */\nfloat tongue(float back, float y, float mid, float half_, float tip, float full) {\n  float w = half_ * sqrt(clamp((back - tip) / (full - tip), 0.0, 1.0));\n  return smoothstep(w, w * 0.45, abs(y - mid)) * step(0.001, w);\n}\nvoid main() {\n  float y = vAcross.y, back = vAcross.x, x = vAlong.x, life = nfxParticleLife;\n  float after = clamp((life - arrive) / (1.0 - arrive), 0.0, 1.0);        // 0 while it cuts, 1 when all is gone\n  // Three sizes of noise. The threads run along the cut and are bent by the clouds, as if smeared by the blade.\n  float cloud = texture2D(noise, vec2(x * 0.11 - life * 0.22, y * 0.24 + life * 0.10)).r, puff = texture2D(noise, vec2(x * 0.31 + 0.3, y * 0.62 - life * 0.25)).r;\n  float bend = (cloud - 0.5) * 0.16 + (puff - 0.5) * 0.05;\n  float thread = texture2D(noise, vec2(x * 0.045 - life * 0.10, (y + bend) * 0.55)).g, fine = texture2D(noise, vec2(x * 0.07 + 0.4, (y + bend * 0.7) * 1.5)).g;\n  float fibre = thread * 0.6 + fine * 0.4;\n\n  // 1. The forked head: an amber lick runs ahead inside, the hot blade follows at the edge, with a gap in between.\n  float lick = tongue(back, y + (fine - 0.5) * 0.10, 0.44 + 0.08 * back, 0.17, 0.0, 1.0);\n  float blade = tongue(back, y + (fine - 0.5) * 0.05, 0.855, 0.145, 0.36, 1.05);\n  // 2. Behind it both melt into one body.\n  float old = smoothstep(1.4, 5.5, back), body = smoothstep(0.85, 1.6, back + (fibre - 0.5) * 0.7) * smoothstep(0.36, 0.66, y - 0.20 * old + (cloud - 0.5) * 0.46 + (puff - 0.5) * 0.20) * smoothstep(1.0, 0.965, y);\n  float cooling = smoothstep(0.78, 1.0, life / arrive), live = 1.0 - smoothstep(0.0, 0.16, after);\n\n  // 3. Heat. The blade is pale gold in its middle and amber where it frays, then narrows into a hairline along the edge.\n  float far = exp(-max(back - 0.8, 0.0) * mix(0.62, 1.1, cooling));\n  float hot = blade * far * smoothstep(0.2, 0.55, fibre + 0.35 * far) * (0.62 + 0.75 * fibre) * mix(1.0, 0.62, cooling) * mix(smoothstep(0.76, 0.9, y), 1.0, exp(-max(back - 0.5, 0.0) * 1.3));\n  float warm = lick * exp(-back * 0.55) * (0.42 + 0.32 * fibre) + body * 0.24 * exp(-back * 0.55) * smoothstep(0.35, 0.8, y + (fibre - 0.5) * 0.7);\n  float hair = exp(-pow((y - 0.962 + (fine - 0.5) * 0.012) / 0.015, 2.0)) * 1.15 * smoothstep(0.7, 1.3, back) * exp(-back * 0.10) * smoothstep(0.0, 0.7, x) * mix(1.0, 0.55, cooling);\n  float skirt = exp(-abs(y - 0.945) * 16.0) * smoothstep(0.4, 1.0, back) * exp(-back * 0.35) * 0.36;\n  vec3 light = (burn(max(max(hot * 1.12, hair * 0.98), max(warm, skirt))) * smoothstep(0.02, 0.14, max(max(hot, hair), max(warm, skirt))) + vec3(0.9, 0.52, 0.08) * pow(hot, 3.0) * 0.7) * heat * live;\n\n  // 4. Honey: amber in long thick strings that draw apart along the cut, with the light running along their backs.\n  float gone = mix(-0.30, 1.0, pow(after, 0.9)) + 0.26 * old + (1.0 - vAlong.y) * 0.45 * after;\n  float torn = smoothstep(gone, gone + 0.22, fibre * 0.55 + puff * 0.45);\n  float honey = max(body, lick * 0.9) * torn * mix(0.92, 0.70, smoothstep(0.0, 0.7, after));\n  vec3 stuff = mix(smoke.rgb, wash.rgb, smoothstep(0.22, 0.75, fibre * 0.8 + (y - 0.62) * 0.7)) * mix(1.3, 0.55, after) * (0.65 + 0.9 * smoothstep(0.45, 0.85, fibre)) + vec3(1.0, 0.66, 0.26) * 0.34 * smoothstep(0.58, 0.84, fibre + 0.12 * (y - 0.8)) * (1.0 - after);\n  // 5. Behind it a thin brown film, billowing on the inner side, with bites out of it. It is the last to go.\n  float billow = smoothstep(0.02, 0.34, y + (cloud - 0.55) * 0.62 + (puff - 0.5) * 0.34) * smoothstep(1.0, 0.70, y) * smoothstep(0.5, 1.9, back) * smoothstep(0.0, 0.7, x);\n  float haze = billow * smoothstep(gone - 0.42, gone + 0.25, cloud * 0.6 + puff * 0.4) * mix(0.62, 0.45, after);\n  float over = honey, a = 1.0 - (1.0 - over) * (1.0 - haze), out_ = 1.0 - smoothstep(0.70, 0.98, life);\n  vec3 c = stuff * over + (smoke.rgb + wash.rgb * 0.10) * haze * (1.0 - over) + light;\n  \n      float stroke=max(honey,blade*far*live);\n      float mask=smoothstep(.09,.6,stroke);\n      float t=y+.105*(thread-.5)+.045*(cloud-.5);\n      vec3 paint=mix(syrup,gold,smoothstep(.35,.69,t));\n      paint=mix(paint,lemon,smoothstep(.69,.87,t));\n      float streak=abs(t-.812-.042*sin(x*1.9));\n      paint=mix(paint,cream,(1.-smoothstep(.014,.073+fwidth(t)*.36,streak))*(.59+.39*cos(x*1.6)));\n      paint=mix(paint,lemon,smoothstep(.92,1.,y));\n      float mist=.49*smoothstep(.02,.47,haze)*(1.-mask);\n      float alpha=mask+mist;\n      gl_FragColor=vec4(paint*mask+gold*mist+light*.73,alpha)*out_;\n    \n#include <tonemapping_fragment>\n  #include <colorspace_fragment>\n}\n",
+    "state": {
+      "blending": "premultiplied",
+      "transparent": true,
+      "depthTest": true,
+      "depthWrite": false,
+      "side": "double"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "slam-impact",
+  "name": "Honey • slam on the floor",
+  "blend": "normal",
+  "nodes": [],
+  "edges": [],
+  "outputs": {},
+  "params": [
+    {
+      "name": "first",
+      "type": "float",
+      "group": "Time",
+      "default": 0,
+      "min": 0,
+      "max": 1000
+    },
+    {
+      "name": "frames",
+      "type": "float",
+      "group": "Time",
+      "default": 60,
+      "min": 1,
+      "max": 1000
+    },
+    {
+      "name": "core",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        1.7,
+        0.7746,
+        0.0833,
+        1
+      ]
+    },
+    {
+      "name": "fire",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        1,
+        0.384,
+        0.0315,
+        1
+      ]
+    },
+    {
+      "name": "tint",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.62,
+        0.2056,
+        0.0112,
+        1
+      ]
+    },
+    {
+      "name": "noise",
+      "type": "texture",
+      "group": "Look",
+      "default": "honey/noise.png",
+      "textureWrap": "repeat",
+      "filter": "linear",
+      "mipmaps": true
+    }
+  ],
+  "code": {
+    "version": 1,
+    "base": "raw",
+    "common": "varying vec2 vAt;\n/** Honeycomb: 0 in the middle of a cell, 1 on the wall between two. */\nfloat comb(vec2 p) { vec2 s = vec2(1.0, 1.7320508), a = mod(p, s) - s * 0.5, b = mod(p + s * 0.5, s) - s * 0.5, q = abs(dot(a, a) < dot(b, b) ? a : b); return max(q.x, dot(q, vec2(0.5, 0.8660254))) * 2.0; }\nfloat front(float f) {\n  float v = 0.9;\n  v = mix(v, 1.7, clamp((f - 552.0) / 3.0, 0.0, 1.0));\n  v = mix(v, 2.3, clamp((f - 555.0) / 2.0, 0.0, 1.0));\n  v = mix(v, 3.0, clamp((f - 557.0) / 2.0, 0.0, 1.0));\n  v = mix(v, 4.0, clamp((f - 559.0) / 3.0, 0.0, 1.0));\n  v = mix(v, 5.3, clamp((f - 562.0) / 6.0, 0.0, 1.0));\n  v = mix(v, 6.0, clamp((f - 568.0) / 10.0, 0.0, 1.0));\n  return v;\n}\nfloat hot(float f) {\n  float v = 0.0;\n  v = mix(v, 1.0, clamp((f - 551.0) / 2.0, 0.0, 1.0));\n  v = mix(v, 1.9, clamp((f - 553.0) / 2.0, 0.0, 1.0));\n  v = mix(v, 2.1, clamp((f - 555.0) / 3.0, 0.0, 1.0));\n  v = mix(v, 1.1, clamp((f - 558.0) / 2.0, 0.0, 1.0));\n  v = mix(v, 0.3, clamp((f - 560.0) / 3.0, 0.0, 1.0));\n  v = mix(v, 0.0, clamp((f - 563.0) / 4.0, 0.0, 1.0));\n  return v;\n}\nfloat smoky(float f) {\n  float v = 0.0;\n  v = mix(v, 0.9, clamp((f - 557.0) / 4.0, 0.0, 1.0));\n  v = mix(v, 1.0, clamp((f - 561.0) / 6.0, 0.0, 1.0));\n  v = mix(v, 0.6, clamp((f - 567.0) / 5.0, 0.0, 1.0));\n  v = mix(v, 0.0, clamp((f - 572.0) / 8.0, 0.0, 1.0));\n  return v;\n}\nfloat crawl(float f) {\n  float v = 0.0;\n  v = mix(v, 1.0, clamp((f - 550.5) / 1.5, 0.0, 1.0));\n  v = mix(v, 0.8, clamp((f - 552.0) / 3.0, 0.0, 1.0));\n  v = mix(v, 0.35, clamp((f - 555.0) / 4.0, 0.0, 1.0));\n  v = mix(v, 0.0, clamp((f - 559.0) / 4.0, 0.0, 1.0));\n  return v;\n}\n",
+    "vertex": "void main() { vAt = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }\n",
+    "fragment": "void main() {\n  float f = first + nfxParticleLife * frames, r = length(vAt), t = (f - 552.0) * 0.012; vec2 dir = vAt / max(r, 1e-3);\n  float ray = texture2D(noise, dir * 0.95 + r * 0.02, 0.5).r, fine = texture2D(noise, dir * 2.3 + r * 0.05).r, wide = texture2D(noise, dir * 0.5 + 0.2, 1.0).r;\n  float R = front(f) * (0.86 + 0.18 * wide + 0.20 * (ray - 0.5)), in_ = R - r;\n  // Golden haze that thins into wisps: bent lines of a warped noise.\n  vec2 w = vAt * 0.10 - dir * t * 1.3; vec2 bent = w + (vec2(textureLod(noise, w * 1.3 + t, 4.0).r, textureLod(noise, w.yx * 1.3 - t, 4.0).r) - 0.5) * 0.5;\n  float n = textureLod(noise, bent * 1.1, 3.6).r, line = pow(1.0 - abs(n * 2.0 - 1.0), 7.0), veil = smoothstep(0.35, 0.8, textureLod(noise, bent * 0.8 + 0.5, 4.0).r);\n  // The blast front: a fringe of molten tongues, sharp outside, combed towards the middle.\n  float tongue = smoothstep(-0.06, 0.05, in_ + 0.45 * (fine - 0.5)) * exp(-max(in_, 0.0) * mix(1.5, 4.6, fine)) * (0.45 + 0.9 * smoothstep(0.3, 0.7, ray * 0.5 + fine * 0.5));\n  float near = 0.45 + 0.55 * smoothstep(-0.7, 0.5, dot(dir, vec2(0.617, 0.787))), ring = tongue * hot(f) * near, body = smoothstep(-0.2, 0.5, in_) * exp(-max(in_, 0.0) * 1.5) * smoky(f) * (0.16 * veil + 0.9 * line * veil + 0.25 * tongue);\n  // Light that runs ahead over the floor as the claw lands.\n  float ahead = crawl(f) * smoothstep(5.6, 1.6, r + (wide - 0.5) * 2.5) * (0.9 * line * veil + 0.16 * veil);\n  float glow = (exp(-pow(max(r - R, 0.0) / 0.9, 2.0)) * 0.55 + 0.04 * smoothstep(0.0, 0.5, in_)) * min(hot(f), 1.0) * near;\n  // The comb lights up in the floor as the front runs over it.\n  float walls = smoothstep(0.86, 0.95, comb(vAt * 2.1)) * exp(-pow((r - R * 0.96) / 0.62, 2.0)) * min(hot(f) + smoky(f) * 0.7, 1.0) * smoothstep(0.30, 0.75, wide * 0.5 + veil * 0.6);\n  vec3 c = fire.rgb * walls * 0.55 + core.rgb * smoothstep(0.55, 1.1, ring) + fire.rgb * (ring + body) + tint.rgb * (ahead + glow);\n  gl_FragColor = vec4(c, clamp(ring * 0.8 + body * 0.45 + ahead * 0.2 + glow * 1.1, 0.0, 1.0));\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n  float honeyRelease=1.-smoothstep(0.76,.989,nfxParticleLife);\n  gl_FragColor*=honeyRelease;\n}\n",
+    "state": {
+      "blending": "premultiplied",
+      "transparent": true,
+      "depthTest": true,
+      "depthWrite": false,
+      "side": "double",
+      "polygonOffset": [
+        -4,
+        -4
+      ]
+    }
+  }
+}

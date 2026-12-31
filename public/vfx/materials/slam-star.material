@@ -1,0 +1,98 @@
+{
+  "id": "slam-star",
+  "name": "Honey • slam star",
+  "blend": "normal",
+  "nodes": [],
+  "edges": [],
+  "outputs": {},
+  "params": [
+    {
+      "name": "first",
+      "type": "float",
+      "group": "Time",
+      "default": 0,
+      "min": 0,
+      "max": 1000
+    },
+    {
+      "name": "frames",
+      "type": "float",
+      "group": "Time",
+      "default": 60,
+      "min": 1,
+      "max": 1000
+    },
+    {
+      "name": "size",
+      "type": "float",
+      "group": "Look",
+      "default": 1.75,
+      "min": 0.1,
+      "max": 5
+    },
+    {
+      "name": "lift",
+      "type": "float",
+      "group": "Look",
+      "default": 1.2,
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "fire",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        1.1,
+        0.4364,
+        0.0139,
+        1
+      ]
+    },
+    {
+      "name": "core",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        1.7,
+        0.7746,
+        0.0833,
+        1
+      ]
+    },
+    {
+      "name": "tint",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.6,
+        0.1972,
+        0.0084,
+        1
+      ]
+    },
+    {
+      "name": "noise",
+      "type": "texture",
+      "group": "Look",
+      "default": "honey/noise.png",
+      "textureWrap": "repeat",
+      "filter": "linear",
+      "mipmaps": true
+    }
+  ],
+  "code": {
+    "version": 1,
+    "base": "raw",
+    "common": "varying vec2 vAt;\nfloat crown(float f) {\n  float v = 0.0;\n  v = mix(v, 0.55, clamp((f - 551.0) / 1.0, 0.0, 1.0));\n  v = mix(v, 0.8, clamp((f - 552.0) / 1.0, 0.0, 1.0));\n  v = mix(v, 0.62, clamp((f - 553.0) / 1.0, 0.0, 1.0));\n  v = mix(v, 0.0, clamp((f - 554.0) / 0.6, 0.0, 1.0));\n  return v;\n}\nfloat heart(float f) {\n  float v = 0.0;\n  v = mix(v, 0.32, clamp((f - 551.5) / 1.5, 0.0, 1.0));\n  v = mix(v, 0.33, clamp((f - 553.0) / 2.0, 0.0, 1.0));\n  v = mix(v, 0.14, clamp((f - 555.0) / 2.0, 0.0, 1.0));\n  v = mix(v, 0.0, clamp((f - 557.0) / 2.0, 0.0, 1.0));\n  return v;\n}\n",
+    "vertex": "void main() {\n  vAt = position.xy; vec4 at = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0); at.xy += position.xy * size; at.z += lift;\n  gl_Position = projectionMatrix * at;\n}\n",
+    "fragment": "void main() {\n  // Two flat colours with torn edges, like paint: an amber crown for two frames and a pale gold heart that burns out behind the honey.\n  float f = first + nfxParticleLife * frames, a = atan(vAt.y, vAt.x), r = length(vAt); vec2 dir = vAt / max(r, 1e-3);\n  float n = textureLod(noise, dir * 0.45 + floor(f) * 0.13, 3.0).r, m = textureLod(noise, dir * 1.1 + floor(f) * 0.07, 2.5).r, c = textureLod(noise, vAt * 0.40 + floor(f) * 0.11, 3.0).r;\n  float outer = crown(f) * (0.55 + 0.55 * n + 0.45 * (m - 0.35)), soft = fwidth(r) * 1.5, hollow = crown(f) * 0.62 * (0.6 + 0.7 * c);\n  float shell = smoothstep(outer + soft, outer - soft, r) * smoothstep(hollow - soft, hollow + soft, length(vAt - vec2(0.05, 0.12))) * step(0.01, crown(f)) * smoothstep(0.44, 0.47, texture2D(noise, dir * 0.6 + 0.37, 3.0).r + 0.10);\n  float heart_ = heart(f) * (0.55 + 0.9 * c + 0.35 * (n - 0.5)), yellow = smoothstep(heart_ + soft, heart_ - soft, length(vAt - vec2(0.08, -0.05))) * step(0.01, heart(f)) * smoothstep(0.40, 0.44, textureLod(noise, vAt * 0.7 + floor(f) * 0.17, 2.5).r + 0.25 * smoothstep(0.3, 0.0, r));\n  float halo = exp(-r * r * 7.0) * heart(f) * 1.1;\n  vec3 col = fire.rgb * shell * (1.0 - yellow) + core.rgb * yellow + tint.rgb * halo;\n  gl_FragColor = vec4(col, max(shell, yellow));\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n  float honeyRelease=1.-smoothstep(0.76,.989,nfxParticleLife);\n  gl_FragColor*=honeyRelease;\n}\n",
+    "state": {
+      "blending": "premultiplied",
+      "transparent": true,
+      "depthTest": false,
+      "depthWrite": false,
+      "side": "double"
+    }
+  }
+}

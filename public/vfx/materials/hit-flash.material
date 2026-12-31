@@ -1,0 +1,71 @@
+{
+  "id": "hit-flash",
+  "name": "Honey • hit flash",
+  "blend": "normal",
+  "nodes": [],
+  "edges": [],
+  "outputs": {},
+  "params": [
+    {
+      "name": "size",
+      "type": "float",
+      "group": "Look",
+      "default": 2.6,
+      "min": 0.2,
+      "max": 4
+    },
+    {
+      "name": "strength",
+      "type": "float",
+      "group": "Look",
+      "default": 1,
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "core",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        1.5,
+        0.6666,
+        0.0735,
+        1
+      ]
+    },
+    {
+      "name": "halo",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        1,
+        0.384,
+        0.049,
+        1
+      ]
+    },
+    {
+      "name": "noise",
+      "type": "texture",
+      "group": "Look",
+      "default": "honey/noise.png",
+      "textureWrap": "repeat",
+      "filter": "linear",
+      "mipmaps": true
+    }
+  ],
+  "code": {
+    "version": 1,
+    "base": "raw",
+    "common": "varying vec2 vAt;\n",
+    "vertex": "void main() {\n  vAt = position.xy;\n  vec4 at = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);\n  at.xy += position.xy * size * (0.86 + 0.2 * nfxParticleLife); at.z += 0.5;\n  gl_Position = projectionMatrix * at;\n}\n",
+    "fragment": "void main() {\n  float life = nfxParticleLife, r = length(vAt);\n  float on = smoothstep(-0.08, 0.08, life) * (1.0 - smoothstep(0.3, 0.62, life));\n  float n = texture2D(noise, vAt * 0.55 + vec2(0.7, -life * 0.5)).r, m = texture2D(noise, vAt.yx * 0.27 + vec2(-life * 0.3, 0.3)).r;\n  // Torn tongues of molten gold, taller than wide, inside an amber bloom.\n  vec2 q = vAt * vec2(2.5, 1.5); float d = length(q) + (n - 0.5) * 0.34 + (m - 0.5) * 0.3;\n  float body = smoothstep(0.42, 0.10, d), heart = smoothstep(0.26, 0.02, d);\n  float glow = pow(max(1.0 - r, 0.0), 1.9);\n  float late = smoothstep(0.28, 0.45, life);\n  vec3 c = halo.rgb * (glow * 0.95 + body * 1.2) + core.rgb * (heart * 0.8 + body * 0.25) * (1.0 - late * 0.85);\n  gl_FragColor = vec4(c * on * strength, clamp(body * 0.8 + glow * 0.45, 0.0, 1.0) * on);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n  float honeyRelease=1.-smoothstep(0.76,.989,nfxParticleLife);\n  gl_FragColor*=honeyRelease*.68;\n}\n",
+    "state": {
+      "blending": "premultiplied",
+      "transparent": true,
+      "depthTest": false,
+      "depthWrite": false,
+      "side": "double"
+    }
+  }
+}

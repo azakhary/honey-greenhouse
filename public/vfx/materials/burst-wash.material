@@ -1,0 +1,75 @@
+{
+  "id": "burst-wash",
+  "name": "Honey • burst light on the floor",
+  "blend": "normal",
+  "nodes": [],
+  "edges": [],
+  "outputs": {},
+  "params": [
+    {
+      "name": "first",
+      "type": "float",
+      "group": "Time",
+      "default": 0,
+      "min": 0,
+      "max": 1000
+    },
+    {
+      "name": "frames",
+      "type": "float",
+      "group": "Time",
+      "default": 60,
+      "min": 1,
+      "max": 1000
+    },
+    {
+      "name": "warm",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.8,
+        0.34,
+        0.04,
+        1
+      ]
+    },
+    {
+      "name": "far",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.44,
+        0.165,
+        0.014,
+        1
+      ]
+    },
+    {
+      "name": "noise",
+      "type": "texture",
+      "group": "Look",
+      "default": "honey/noise.png",
+      "textureWrap": "repeat",
+      "filter": "linear",
+      "mipmaps": true
+    }
+  ],
+  "code": {
+    "version": 1,
+    "base": "raw",
+    "common": "varying vec3 vAt;\nvarying vec4 vClip;\nvarying vec3 vMiddle;\nfloat flood(float f) {\n  float v = 0.85;\n  v = mix(v, 0.78, clamp((f - 138.0) / 3.0, 0.0, 1.0));\n  v = mix(v, 0.6, clamp((f - 141.0) / 2.0, 0.0, 1.0));\n  v = mix(v, 0.38, clamp((f - 143.0) / 3.0, 0.0, 1.0));\n  v = mix(v, 0.12, clamp((f - 146.0) / 2.0, 0.0, 1.0));\n  v = mix(v, 0.03, clamp((f - 148.0) / 4.0, 0.0, 1.0));\n  v = mix(v, 0.0, clamp((f - 152.0) / 6.0, 0.0, 1.0));\n  return v;\n}\nfloat late(float f) {\n  float v = 0.0;\n  v = mix(v, 0.8, clamp((f - 140.0) / 6.0, 0.0, 1.0));\n  v = mix(v, 1.0, clamp((f - 146.0) / 3.0, 0.0, 1.0));\n  return v;\n}\nfloat glint(float f) {\n  float v = 1.0;\n  v = mix(v, 1.1, clamp((f - 138.0) / 8.0, 0.0, 1.0));\n  v = mix(v, 0.7, clamp((f - 146.0) / 4.0, 0.0, 1.0));\n  v = mix(v, 0.35, clamp((f - 150.0) / 6.0, 0.0, 1.0));\n  v = mix(v, 0.22, clamp((f - 156.0) / 12.0, 0.0, 1.0));\n  v = mix(v, 0.0, clamp((f - 168.0) / 18.0, 0.0, 1.0));\n  return v;\n}\n",
+    "vertex": "void main() { vMiddle = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz; vec3 p = position * vec3(5.0, 1.0, 5.0); vAt = (modelMatrix * vec4(p, 1.0)).xyz; vClip = projectionMatrix * modelViewMatrix * vec4(p, 1.0); gl_Position = vClip; }\n",
+    "fragment": "void main() {\n  // The burst lights the floor, not the picture, so the honey in front of it keeps its folds.\n  float f = first + nfxParticleLife * frames, y = vClip.y / vClip.w;\n  vec3 light = mix(warm.rgb, far.rgb, smoothstep(-0.55, 0.95, y)) * flood(f);\n  light = mix(light, light * vec3(0.70, 0.60, 0.30), late(f));\n  // The lamp mirrored in the polished floor.\n  vec3 toLamp = normalize(vMiddle + vec3(0.0, 1.5, 0.3) - vAt), toEye = normalize(cameraPosition - vAt);\n  float up = max(normalize(toLamp + toEye).y, 0.0), grain = 0.75 + 0.5 * texture2D(noise, vAt.xz * 0.35).r;\n  vec3 mirror = (vec3(2.6, 1.8, 0.55) * pow(up, 900.0) + vec3(1.0, 0.52, 0.13) * pow(up, 160.0)) * glint(f) * grain * mix(vec3(1.0), vec3(1.0, 0.62, 0.28), smoothstep(146.0, 154.0, f));\n  gl_FragColor = vec4(light + mirror, 0.0);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n  float honeyRelease=1.-smoothstep(0.76,.989,nfxParticleLife);\n  gl_FragColor*=honeyRelease;\n}\n",
+    "state": {
+      "blending": "premultiplied",
+      "transparent": true,
+      "depthTest": true,
+      "depthWrite": false,
+      "side": "double",
+      "polygonOffset": [
+        -1,
+        -1
+      ]
+    }
+  }
+}

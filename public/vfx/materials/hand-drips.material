@@ -1,0 +1,73 @@
+{
+  "id": "hand-drips",
+  "name": "Honey • drops off the hand",
+  "blend": "normal",
+  "nodes": [],
+  "edges": [],
+  "outputs": {},
+  "params": [
+    {
+      "name": "first",
+      "type": "float",
+      "group": "Time",
+      "default": 0,
+      "min": 0,
+      "max": 1000
+    },
+    {
+      "name": "frames",
+      "type": "float",
+      "group": "Time",
+      "default": 60,
+      "min": 1,
+      "max": 1000
+    },
+    {
+      "name": "size",
+      "type": "float",
+      "group": "Look",
+      "default": 0.036,
+      "min": 0.002,
+      "max": 0.1
+    },
+    {
+      "name": "deep",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.09,
+        0.019,
+        0.0009,
+        1
+      ]
+    },
+    {
+      "name": "thin",
+      "type": "color",
+      "group": "Look",
+      "default": [
+        0.62,
+        0.275,
+        0.019,
+        1
+      ]
+    }
+  ],
+  "code": {
+    "version": 1,
+    "base": "raw",
+    "common": "varying vec2 vAt;\nfloat along(float f) {\n  float v = 0.0;\n  v = mix(v, 0.19, clamp((f - 463.0) / 37.0, 0.0, 1.0));\n  v = mix(v, 0.94, clamp((f - 500.0) / 12.0, 0.0, 1.0));\n  v = mix(v, 1.98, clamp((f - 512.0) / 12.0, 0.0, 1.0));\n  v = mix(v, 2.98, clamp((f - 524.0) / 8.0, 0.0, 1.0));\n  v = mix(v, 4.44, clamp((f - 532.0) / 8.0, 0.0, 1.0));\n  v = mix(v, 6.1, clamp((f - 540.0) / 8.0, 0.0, 1.0));\n  v = mix(v, 6.9, clamp((f - 548.0) / 4.0, 0.0, 1.0));\n  return v;\n}\n",
+    "vertex": "\n    attribute vec4 seed;\n    vec3 fly(float t) {\n      float born=first+40.*seed.x;\n      return vec3(along(born)+.75+1.5*seed.y+.25*t,1.+3.1*seed.z-.8*t-5.5*t*t,(seed.w-.72)*1.7);\n    }\n  \n    void main(){\n      vAt=position.xy;\n      \n      float age=(nfxParticleLife*frames-seed.x*40.)/60.;\n      float radius=size*(.5+fract(seed.y*17.3));\n      if(age<0.){ gl_Position=vec4(2.,2.,2.,1.); return; }\n      float floorY=(.008-modelMatrix[3].y)/modelMatrix[1].y;\n      vec3 p=fly(age);\n      float contact=0.;\n      if(p.y<=floorY && fly(age+.004).y<p.y){\n        float a=0., b=age;\n        for(int k=0;k<10;k++){\n          float mid=.5*(a+b);\n          if(fly(mid).y>floorY)a=mid;else b=mid;\n        }\n        contact=age-b+.0001;\n        p=fly(b); p.y=floorY;\n      }\n      if(contact>0.){\n        float hold=.29+.22*seed.w;\n        float sizeAtRest=radius*(.86+.86*smoothstep(0.,.066,contact))*(1.-smoothstep(.13,hold,contact));\n        p.xz+=position.xy*sizeAtRest*vec2(1.13,.91);\n        gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);\n      }else{\n        p.y=max(floorY,p.y);\n        vec4 a=modelViewMatrix*vec4(p,1.);\n        vec2 dv=(modelViewMatrix*vec4(fly(age+.012)-p,0.)).xy;\n        float len=length(dv);\n        vec2 dir=len>.00001?dv/len:vec2(1.,0.);\n        a.xy+=dir*position.x*(radius+min(.42*len,2.8*radius))+vec2(-dir.y,dir.x)*position.y*radius;\n        gl_Position=projectionMatrix*a;\n      }\n    }",
+    "fragment": "\nconst vec3 amber=vec3(.37,.109,.015);\nconst vec3 syrup=vec3(.64,.218,.020);\nconst vec3 gold=vec3(.94,.408,.041);\nconst vec3 lemon=vec3(1.12,.61,.137);\nconst vec3 cream=vec3(1.29,.925,.445);\nfloat band(float t,float x){\n  float w=.072+min(.10,fwidth(x)*.6);\n  return smoothstep(t-w,t+w,x);\n}\nvoid main() {\n  // A bead of honey: dark towards the edge the light comes from, light gathered on the far side, one small lamp in it.\n  float r = dot(vAt, vAt); if (r > 1.0) discard;\n  vec3 c = mix(deep.rgb, thin.rgb, 0.18 + smoothstep(0.65, -0.65, vAt.y + 0.25 * vAt.x) * 0.55 + 0.15 * r) + vec3(1.1, 0.95, 0.65) * smoothstep(0.20, 0.06, length(vAt - vec2(-0.25, 0.42)));\n  \n      vec3 paint=mix(syrup,gold,smoothstep(-.72,.2,vAt.y-.35*vAt.x));\n      paint=mix(paint,lemon,1.-smoothstep(.1,.55,length(vAt-vec2(-.26,.38))));\n      gl_FragColor=vec4(paint,1.);\n    \n#include <tonemapping_fragment>\n  #include <colorspace_fragment>\n  float honeyRelease=1.-smoothstep(0.72,.989,nfxParticleLife);\n  gl_FragColor*=honeyRelease;\n}\n",
+    "state": {
+      "blending": "premultiplied",
+      "transparent": true,
+      "depthTest": true,
+      "depthWrite": false,
+      "side": "double"
+    },
+    "attributes": [
+      "seed"
+    ]
+  }
+}
